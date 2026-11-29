@@ -286,7 +286,7 @@ Test cases for the report (section 10). Each case lists how to run it and the re
 
     `sc_election_failover_seconds` on node 2: 2.52 s. The client printed `done in 1m9.344s`. The volunteers first got `not the leader`, then registered again with node 2 under new IDs, because the volunteer list is not part of the replicated task table. Gossip declared the old IDs dead after 6 to 9 s, and node 2 released their leases on unit 90, which another volunteer then ran.
   - Rejoin: node 3 started with a new public IP. It restored node 1's snapshot at index 1582 and became leader in term 3 (failover time 1.50 s). The next job took 2.2 s.
-  - Metrics over the run (`results/aws-2026-11-28/metrics/summary.txt`): 0 replication errors, replication 1 to 2 ms per change, 0 votes without a majority, 0 wrong results, 0 expired leases, 0 rejected registrations or requests. Each accepted unit had exactly 2 matching results. Prometheus scraped all 3 coordinators.
+  - Metrics over the run (`results/aws-2026-11-28/metrics/summary.txt`): 0 replication errors, replication 1 to 2 ms per change, 0 votes without a majority, 0 wrong results, 0 expired leases, 0 rejected registrations or requests. Each accepted unit had 2 recorded results that agreed (556 for 278 units); the third copies arrived after the accept and were checked as late copies. With 727 assignments, each unit ran about 2.6 times. Prometheus scraped all 3 coordinators.
 - **Records:** [results/aws-2026-11-28/](../results/aws-2026-11-28/).
 
 ## How to add a case
