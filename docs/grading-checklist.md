@@ -24,7 +24,7 @@ The report and the presentation need this evidence. Build it together with the f
 
 ## 3. Final report (IEEE double column, 10 to 15 pages without images)
 
-The full draft is in `docs/report/` (2026-11-25, about 13 pages of text and 22 pages with figures). The team reviews it on 12-01 and 12-02.
+The report is in `docs/report/` (about 13 pages of text and 22 pages with figures). All three read it on 2026-11-28, and it is final. Submit the PDF from `make report` on 12-04.
 
 - [x] 1. Cover page: names, student IDs and email addresses. *(all 3 in `docs/report/main.tex`)*
 - [x] 2. Project goals and motivation.
