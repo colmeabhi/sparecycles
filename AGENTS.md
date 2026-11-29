@@ -55,7 +55,7 @@ Each folder in the table has a `README.md`. Read it before you change the folder
 | `deploy/` | Prometheus config and Terraform for AWS | Complete; first AWS run passed (TC-17) | Abhishek (Terraform) |
 | `cmd/` | Binaries: coordinator, volunteer, client, keygen, loadgen | Complete | All |
 | `scripts/` | One-command failure demos and load tests | Complete | Kushagra |
-| `results/` | Load test results (`load.csv`), kept in git for the report | Data | All |
+| `results/` | Load test results (`load.csv`) and the AWS run records (`aws-2026-11-28/`), kept in git for the report | Data | All |
 | `site/` | Product page for GitHub Pages (one HTML file, pixel tile style) | Complete | All |
 
 To replace a stub, add the new type in the package and use it in `cmd/coordinator/main.go` (or `cmd/volunteer/main.go`).

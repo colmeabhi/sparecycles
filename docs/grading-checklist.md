@@ -8,9 +8,9 @@ Mark an item `[x]` only when the evidence exists in the repo or in the submissio
 
 - [x] At least 3 algorithms from the course list. The plan has 6: leader election (5), gossip (3), resource allocation (8), resource discovery (10), agreement (11), replication and consistency (12). *(All 6 are on `main`: SWIM gossip, Bully election, leases (resource allocation), trust-based resource discovery, majority voting (agreement), and primary-backup replication.)*
 - [x] Each algorithm is written by the team, not taken from a library. *(`go.mod` has no library for election, gossip, consensus or replication; each algorithm is a package in `internal/` with its own tests.)*
-- [x] The code handles fault tolerance, performance, scalability, availability, consistency and concurrency. *(Report section VI-B; test cases TC-01 to TC-16; `go test -race` in CI.)*
-- [ ] The system runs on AWS EC2 with 3 coordinators and many volunteers.
-- [x] At least 5 test cases, with recorded results. *(`docs/test-results.md`: all 16 cases have results.)*
+- [x] The code handles fault tolerance, performance, scalability, availability, consistency and concurrency. *(Report section VI-B; test cases TC-01 to TC-17; `go test -race` in CI.)*
+- [x] The system runs on AWS EC2 with 3 coordinators and many volunteers. *(TC-17, 2026-11-28: 3 coordinators in 3 zones and 3 spot volunteers; laptops can join as more volunteers. Records in `results/aws-2026-11-28/`.)*
+- [x] At least 5 test cases, with recorded results. *(`docs/test-results.md`: all 17 cases have results.)*
 
 ## 2. Evidence that the code must produce
 
