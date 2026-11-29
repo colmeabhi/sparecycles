@@ -157,7 +157,7 @@ The PDF is `docs/report/build/main.pdf`. You can also upload the `docs/report/` 
 
 ### Step 8: Run on AWS EC2 (optional)
 
-This creates 3 coordinators in 3 availability zones, volunteers on spot instances and Prometheus. It costs money while it runs, so remove it after each test. The full steps and settings are in [deploy/terraform/README.md](../deploy/terraform/README.md). *The first real run is issue #15.*
+This creates 3 coordinators in 3 availability zones, volunteers on spot instances and Prometheus. It costs money while it runs, so remove it after each test. The full steps and settings are in [deploy/terraform/README.md](../deploy/terraform/README.md). The first real run passed on 2026-11-28 (TC-17 in [test-results.md](test-results.md)).
 
 1. Install Terraform 1.6 or later, and log in to AWS (`aws configure`, or the AWS Academy credentials).
 2. Copy the example settings, and fill in your laptop IP and a volunteer token. Git ignores this file.
@@ -235,7 +235,7 @@ Each algorithm is a Go package behind an interface. The base version has a simpl
 | Monte Carlo workload | `internal/workload/` | Tejas | [#9](https://github.com/colmeabhi/sparecycles/issues/9) | [#34](https://github.com/colmeabhi/sparecycles/pull/34) |
 | Bully election with terms | `internal/election/`, `internal/peerconn/` | Abhishek | [#13](https://github.com/colmeabhi/sparecycles/issues/13) | [#37](https://github.com/colmeabhi/sparecycles/pull/37) |
 | Task-table replication and leader catch-up | `internal/replication/` | Abhishek | [#14](https://github.com/colmeabhi/sparecycles/issues/14) | [#38](https://github.com/colmeabhi/sparecycles/pull/38) |
-| AWS deployment with Terraform | `deploy/` | Abhishek | [#15](https://github.com/colmeabhi/sparecycles/issues/15) | [#39](https://github.com/colmeabhi/sparecycles/pull/39) (Terraform); *first real run to do* |
+| AWS deployment with Terraform | `deploy/` | Abhishek | [#15](https://github.com/colmeabhi/sparecycles/issues/15) | [#39](https://github.com/colmeabhi/sparecycles/pull/39) (Terraform); first run on AWS: TC-17 |
 | Product page and documentation | `site/`, `docs/`, module READMEs | Kushagra | — | [#16](https://github.com/colmeabhi/sparecycles/pull/16), [#17](https://github.com/colmeabhi/sparecycles/pull/17) |
 
 ### Report
@@ -275,7 +275,7 @@ Remove this section after the last item is done.
 - [x] Each algorithm row in "Code" has a merged pull request. *(2026-11-25)*
 - [x] `make fail-volunteer`, `make fail-faulty` and `make fail-leader` print `PASS`. *(checked on `main`, 2026-11-25)*
 - [x] Step 8 describes the AWS run. *(2026-11-25)*
-- [ ] Do the first real AWS run (#15). Then remove "first real run to do" in "Code" and the note in step 8, or fix the steps if the run shows a difference.
+- [x] Do the first real AWS run (#15). *(2026-11-28, TC-17; the steps in step 8 worked as written)*
 - [ ] Check that the report and slide owners in "Division of work" match the final versions. The tables show the planned owners; all 3 students edited the full report and the deck.
 - [ ] Add the links to the report PDF, the recording and the slides PDF in "What is in the submission".
 - [ ] Remove this section.

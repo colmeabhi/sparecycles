@@ -1,0 +1,11 @@
+== 100.55.12.17
+]: time=2026-11-29T03:38:05.687Z level=INFO msg="election started" component=coordinator node=2 term=2
+]: time=2026-11-29T03:38:05.788Z level=INFO msg="leader continues from table index" component=coordinator node=2 index=679 term=2
+]: time=2026-11-29T03:38:05.789Z level=INFO msg="became leader" component=coordinator node=2 term=2
+]: time=2026-11-29T03:38:14.188Z level=INFO msg="lease released: volunteer dead" component=coordinator node=2 unit=job-3a3b1f69e808-90 volunteer=vol-8195f20c51c7
+]: time=2026-11-29T03:38:15.188Z level=INFO msg="lease released: volunteer dead" component=coordinator node=2 unit=job-3a3b1f69e808-90 volunteer=vol-213297f001ca
+]: time=2026-11-29T03:38:17.188Z level=INFO msg="lease released: volunteer dead" component=coordinator node=2 unit=job-3a3b1f69e808-90 volunteer=vol-85041a1a5ba5
+]: time=2026-11-29T03:39:03.747Z level=INFO msg="job finished" component=coordinator node=2 job=job-3a3b1f69e808 state=done error=""
+== 3.239.62.69
+]: time=2026-11-29T03:38:05.690Z level=INFO msg="new leader" component=coordinator node=1 leader=2 term=2
+]: time=2026-11-29T03:38:07.548Z level=INFO msg="snapshot restored" component=coordinator node=1 from=2 index=679

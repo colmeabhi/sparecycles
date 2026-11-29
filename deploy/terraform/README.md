@@ -2,7 +2,7 @@
 
 Runs the full system on AWS EC2 with one command, and removes it with one command.
 
-**Owner:** Abhishek · **State:** written and validated (`terraform validate`); first real apply still to do · **Issue:** #15
+**Owner:** Abhishek · **State:** complete; first real run passed on 2026-11-28 (TC-17) · **Issue:** #15
 
 ## What it creates
 
@@ -80,7 +80,7 @@ It builds the Linux binaries into `dist/`, runs `terraform init` and `terraform 
 make run-client
 ```
 
-Failure test: run the `kill_leader_command` output during a job, then check the logs of coordinator 2 (`became leader`, `leader continues from table index`). Remove everything:
+Failure test: run the `kill_leader_command` output during a job, then check the logs of coordinator 2 (`became leader`, `leader continues from table index`). After the failover the volunteers register again with the new leader under new IDs, and gossip marks the old IDs dead after a few seconds. This is expected: the volunteer list is not replicated. The records of the first run are in [results/aws-2026-11-28/](../../results/aws-2026-11-28/). Remove everything:
 
 ```bash
 make deploy-down
@@ -100,11 +100,14 @@ On-demand prices in `us-east-1`, November 2026. Spot prices change.
 
 Run `make deploy-down` after each test session.
 
+The first run (2026-11-28) was up for about 40 minutes and cost about $0.10.
+
 ## Rules
 
 - Never commit `terraform.tfvars`, state files or `.terraform/`. `.gitignore` blocks them. `.terraform.lock.hcl` is committed, so everyone uses the same provider version.
 - Secrets reach the instances in `user_data`. Anyone who can call `ec2:DescribeInstanceAttribute` in the account can read them. For the course account this is fine; move them to SSM Parameter Store for a shared account.
 - Laptop volunteers behind a home router should set `SC_GOSSIP_ADDR=off` (see `.env.example`).
+- A stopped and started instance gets a new public IP. The private IPs stay, so the cluster keeps working, but the `sc_coordinators` output is then old: read the new IP with `aws ec2 describe-instances` and fix your laptop `.env`.
 
 ## Test
 

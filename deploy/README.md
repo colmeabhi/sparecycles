@@ -2,7 +2,7 @@
 
 Files to run SpareCycles outside a single `go run`.
 
-**Owner:** Abhishek (Terraform) · **State:** Prometheus config and Terraform (validated; first apply to do) · **Issue:** #15 (Terraform)
+**Owner:** Abhishek (Terraform) · **State:** Prometheus config and Terraform (first AWS run passed 2026-11-28) · **Issue:** #15 (Terraform)
 
 ## Files
 
