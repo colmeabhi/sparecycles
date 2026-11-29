@@ -20,8 +20,8 @@
   .frame i { width: 56px; height: 56px; background: #dcdad2; box-sizing: border-box; }
   .frame i.k { background: #f3f2ed; } .frame i.b { background: #2f5bff; } .frame i.o { background: #ff5a1f; }
   .frame i.x { background: transparent; border: 3px dashed #dcdad2; }
-  .tests { display: grid; grid-template-columns: repeat(4, 42px); grid-template-rows: repeat(4, 42px); gap: 6px; }
-  .tests i { background: #161616; }
+  .tests { display: grid; grid-template-columns: repeat(6, 36px); grid-template-rows: repeat(3, 36px); gap: 6px; }
+  .tests i { background: #161616; } .tests i.b { background: #2f5bff; }
   .cost { display: grid; grid-template-columns: repeat(5, 33px); grid-template-rows: repeat(5, 33px); gap: 5px; }
   .cost i { background: #161616; } .cost i.o { background: #ff5a1f; }
 </style>
@@ -42,11 +42,11 @@
 
   <div class="tile">
     <div class="label">written from scratch</div>
-    <div class="big">16 / 16</div>
-    <div class="what"><b>6 distributed algorithms</b> and the security layer, written from scratch. 16 of 16 test cases pass.</div>
-    <div class="art"><div class="tests" aria-label="16 of 16 test cases">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <div class="big">17 / 17</div>
+    <div class="what"><b>6 distributed algorithms</b> and the security layer, written from scratch. 17 of 17 test cases pass, one of them on AWS.</div>
+    <div class="art"><div class="tests" aria-label="17 of 17 test cases">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i>
     </div></div>
   </div>
 

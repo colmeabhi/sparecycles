@@ -25,7 +25,7 @@ All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). Next: review the report 
 
 | Issue | Due | Next step | Blocked by |
 | --- | --- | --- | --- |
-| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 closes it when it merges. | — |
+| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 merged and closed it. | — |
 
 #13 and #14 are done (#37, #38), and the AWS run is done (TC-17). Also: review the report sections on election and replication, and read your slides and notes in the shared deck.
 
@@ -68,6 +68,7 @@ Do these right after the named PR merges, in the same day:
 
 | Date | PR | What |
 | --- | --- | --- |
+| 2026-11-28 | [#50](https://github.com/colmeabhi/sparecycles/pull/50) | After TC-17: report IX and slides 12 and 14 say 17 test cases; slide 13 lists longer AWS runs under load instead of the first AWS run. The Google Slides deck has the same changes (images and notes of slides 12 to 14) |
 | 2026-11-28 | [#49](https://github.com/colmeabhi/sparecycles/pull/49) | First AWS run: 3 coordinators in 3 zones, 3 spot volunteers, Prometheus; jobs from a laptop, leader failover in 2.5 s, node 3 rejoins as leader (TC-17; closes #15). Report abstract, I, IV-C, IX and X updated |
 | 2026-11-25 | [#48](https://github.com/colmeabhi/sparecycles/pull/48) | Submission README up to date: merged PRs, failure demos without `SKIP`, 3 coordinators in Docker, AWS step 8; grading checklist items for the algorithms and the properties ticked |
 | 2026-11-25 | [#47](https://github.com/colmeabhi/sparecycles/pull/47) | Report cover page: all 3 student IDs and emails; no `\todo` marks left. Deck shared with Tejas and Abhishek (edit access) |
