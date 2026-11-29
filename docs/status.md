@@ -25,7 +25,7 @@ All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). Next: review the report 
 
 | Issue | Due | Next step | Blocked by |
 | --- | --- | --- | --- |
-| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). Next: paste the TC-17 results in #15 and close it after this branch merges. | — |
+| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 closes it when it merges. | — |
 
 #13 and #14 are done (#37, #38), and the AWS run is done (TC-17). Also: review the report sections on election and replication, and read your slides and notes in the shared deck.
 
@@ -42,7 +42,7 @@ Issues #10, #11, #12 and #35 (session secrets) are done. Next:
 
 | Work | Due | Next step |
 | --- | --- | --- |
-| Final report (IEEE, 10 to 15 pages) | 12-04 | Full draft in `docs/report/` (`make report`): about 13 pages of text, 22 with figures. Each person reads all of it by 12-02, mainly the parts on their own algorithms, and puts the abstract, introduction and conclusions in the team's own words. All 3 IDs and emails are on the cover page; no `\todo` marks are left. The AWS run passed (TC-17): update the AWS sentences in sections I, IV-C, IX and X with its results. |
+| Final report (IEEE, 10 to 15 pages) | 12-04 | Full draft in `docs/report/` (`make report`): about 13 pages of text, 22 with figures. Each person reads all of it by 12-02, mainly the parts on their own algorithms, and puts the abstract, introduction and conclusions in the team's own words. All 3 IDs and emails are on the cover page; no `\todo` marks are left. The AWS results (TC-17) are in the abstract and sections I, IV-C, IX and X (#49). |
 | UML diagrams (6 design, 3 implementation) | 12-04 | All 9 done (D1 to D6, I1 to I3), drawn from the code. |
 | Recorded presentation (about 15 min) and slides | 12-03 | All 14 slides are drafted in [slides.md](presentation/slides.md), with speaker notes and an image for each slide in `presentation/visuals/` (PR #43). The notes take about 10.5 min and the demo 3.5 min. The deck is in Google Slides ("SpareCycles presentation" in Kushagra's Drive, built 2026-11-25 with all 14 images and speaker notes; slide 11 got its own image). Tejas and Abhishek have edit access (2026-11-25). Next: each speaker reads their notes in the deck and changes the words to their own; run-through with a timer and backup demo clips on 12-01. Speakers: Tejas 1, 2, 3, 4 (BOINC), 8, 14; Kushagra 4 (SWIM, VECA), 9, 11, 12; Abhishek 4 (Bully, VECTrust), 5, 6, 7, 10, 13. Demo steps: [demo-script.md](presentation/demo-script.md). |
 | Submission README (setup and division of work) | 12-03 | [docs/submission.md](submission.md) is up to date (2026-11-25): all PRs, the 3 failure demos pass, Docker with 3 coordinators, and an AWS step. Left in its "Before you submit" list: the team agrees on the report and slide owners, and the 3 links (report PDF, recording, slides PDF). |
@@ -68,7 +68,7 @@ Do these right after the named PR merges, in the same day:
 
 | Date | PR | What |
 | --- | --- | --- |
-| 2026-11-28 | `aws-first-run` branch | First AWS run: 3 coordinators in 3 zones, 3 spot volunteers, Prometheus; jobs from a laptop, leader failover in 2.5 s, node 3 rejoins as leader (TC-17; refs #15) |
+| 2026-11-28 | [#49](https://github.com/colmeabhi/sparecycles/pull/49) | First AWS run: 3 coordinators in 3 zones, 3 spot volunteers, Prometheus; jobs from a laptop, leader failover in 2.5 s, node 3 rejoins as leader (TC-17; closes #15). Report abstract, I, IV-C, IX and X updated |
 | 2026-11-25 | [#48](https://github.com/colmeabhi/sparecycles/pull/48) | Submission README up to date: merged PRs, failure demos without `SKIP`, 3 coordinators in Docker, AWS step 8; grading checklist items for the algorithms and the properties ticked |
 | 2026-11-25 | [#47](https://github.com/colmeabhi/sparecycles/pull/47) | Report cover page: all 3 student IDs and emails; no `\todo` marks left. Deck shared with Tejas and Abhishek (edit access) |
 | 2026-11-25 | [#46](https://github.com/colmeabhi/sparecycles/pull/46) | Slide tool: Google Slides. The deck has all 14 slides with titles, images and speaker notes; new image for slide 11 (live demo) |
