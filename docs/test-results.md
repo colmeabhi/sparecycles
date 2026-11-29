@@ -22,6 +22,7 @@ Test cases for the report (section 10). Each case lists how to run it and the re
 | TC-14 | Trust blocks a faulty volunteer; slow volunteers get less work | Manual run in `internal/scheduler/README.md`; `TestFaultyVolunteerLosesTrustAndGetsNoWork` | Pass |
 | TC-15 | Second workload: Monte Carlo estimate of pi, the same bytes on arm64 and amd64 | Client command in `docs/setup.md`; `TestEndToEndMonteCarlo`, `TestMonteCarloGoldenCounts` | Pass |
 | TC-16 | Requests under another volunteer's ID are rejected | `TestRequestsUnderAnotherVolunteersIDAreRejected` | Pass |
+| TC-17 | Full system on AWS EC2: jobs, leader failover, rejoin, Prometheus | `make deploy-up`, `make run-client`, `kill_leader_command` output | Pass |
 
 ## TC-01 Success scenario
 
@@ -262,6 +263,31 @@ Test cases for the report (section 10). Each case lists how to run it and the re
 - **Expected:** every attacker request gets `Unauthenticated`, nothing is recorded, and the victim's result finishes the job.
 - **Actual (2026-11-23):** all 4 attacker requests got `Unauthenticated`. `sc_requests_rejected_total` = 4 and `sc_results_received_total` = 0. The victim's result was recorded, and the job finished. The test passed 10 runs in a row with the race detector. `TestNewRegistrationGetsNewSecret` also checks that an old secret does not work for a new registration, and `TestVolunteerRegistersAgainAfterRejectedSession` checks that a rejected volunteer registers again and uses its new secret.
 - **Also checked:** `make fail-volunteer` passes, and a short load test (`scripts/load.sh 2 4 2 full`) finished all jobs, so real volunteers send their secrets correctly.
+
+## TC-17 AWS EC2
+
+- **Goal:** the Terraform deployment runs the full system across 3 availability zones, and the leader failover works over a real network.
+- **Steps:** `make deploy-up` from `main` (`d96a0d5`) with the default variables: 3 coordinators and 3 spot volunteers (`t3.small`), Prometheus (`t3.micro`), `us-east-1`. Put the `sc_coordinators` output in the laptop `.env`. Run the default fractal and a Monte Carlo job from the laptop. Submit a 4096×4096 fractal (256 units, `max_iter` 5000), and 8 s later run the `kill_leader_command` output (stops node 3). Start node 3 again, and run one more job. `make deploy-down`.
+- **Expected:** node 3 leads first and all 3 volunteers register. The jobs finish. After the stop, node 2 takes over, the 256-unit job finishes, and node 3 leads again after its restart.
+- **Actual (2026-11-28, times in UTC):** **Pass.**
+  - All 7 services started from `user_data`. Node 3 became leader in term 1 about 3 s after start, and the 3 volunteers (one per zone) registered 12 to 14 s later and gossiped across the zones.
+  - Default fractal: 16 units, `done in 2.208s`. Monte Carlo: 8 units, `done in 1.07s`, estimate 3.1419955 (the same as TC-15 on the laptop).
+  - Failover:
+
+    ```text
+    03:38:02 stop-instances node 3
+    03:38:05.687 election started                   node=2 term=2
+    03:38:05.788 leader continues from table index  node=2 index=679 term=2
+    03:38:05.789 became leader                      node=2 term=2
+    03:38:07.548 snapshot restored                  node=1 from=2 index=679
+    03:38:14-17 lease released: volunteer dead      node=2 (3 old volunteer IDs)
+    03:39:03.747 job finished                       node=2 state=done
+    ```
+
+    `sc_election_failover_seconds` on node 2: 2.52 s. The client printed `done in 1m9.344s`. The volunteers first got `not the leader`, then registered again with node 2 under new IDs, because the volunteer list is not part of the replicated task table. Gossip declared the old IDs dead after 6 to 9 s, and node 2 released their leases on unit 90, which another volunteer then ran.
+  - Rejoin: node 3 started with a new public IP. It restored node 1's snapshot at index 1582 and became leader in term 3 (failover time 1.50 s). The next job took 2.2 s.
+  - Metrics over the run (`results/aws-2026-11-28/metrics/summary.txt`): 0 replication errors, replication 1 to 2 ms per change, 0 votes without a majority, 0 wrong results, 0 expired leases, 0 rejected registrations or requests. Each accepted unit had exactly 2 matching results. Prometheus scraped all 3 coordinators.
+- **Records:** [results/aws-2026-11-28/](../results/aws-2026-11-28/).
 
 ## How to add a case
 
