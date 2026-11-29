@@ -1,0 +1,6 @@
+vel=INFO msg="coordinator started" component=coordinator node=3 grpc=:7400 metrics=:9400 peers=2 leader=0 is_leader=false lease=3m0s copies=3 quorum=2
+vel=INFO msg="new leader" component=coordinator node=3 leader=2 term=2
+vel=INFO msg="election started" component=coordinator node=3 term=3
+vel=INFO msg="snapshot restored" component=coordinator node=3 from=1 index=1582
+vel=INFO msg="leader continues from table index" component=coordinator node=3 index=1582 term=3
+vel=INFO msg="became leader" component=coordinator node=3 term=3

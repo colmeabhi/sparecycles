@@ -1,0 +1,268 @@
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 4.1577e-05
+go_gc_duration_seconds{quantile="0.25"} 4.8677e-05
+go_gc_duration_seconds{quantile="0.5"} 5.8727e-05
+go_gc_duration_seconds{quantile="0.75"} 8.5878e-05
+go_gc_duration_seconds{quantile="1"} 0.004977573
+go_gc_duration_seconds_sum 0.010484607
+go_gc_duration_seconds_count 70
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes 9.223372036854776e+18
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 66
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{version="go1.27.4"} 1
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes 6.277864e+06
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 4.17307576e+08
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes 1.44455e+06
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total 1.85964e+06
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes 3.479296e+06
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes 6.277864e+06
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes 6.6330624e+07
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes 8.282112e+06
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects 31786
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes 5.9400192e+07
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes 7.4612736e+07
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds 1.7959259265613184e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total 1.891426e+06
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes 4592
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes 16072
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes 108000
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes 261120
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes 8.65893e+06
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes 740490
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes 884736
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes 884736
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes 8.1439e+07
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads.
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads 2
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads 8
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 9.34
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 65535
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 2.04455403e+08
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 1.5183622e+07
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 21
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 3.1387648e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79592323521e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.372409856e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19
+# HELP sc_coordinator_is_leader 1 if this coordinator is the leader, else 0.
+# TYPE sc_coordinator_is_leader gauge
+sc_coordinator_is_leader 0
+# HELP sc_election_failover_seconds Time from the last contact with the old leader to a new leader.
+# TYPE sc_election_failover_seconds histogram
+sc_election_failover_seconds_bucket{le="0.25"} 0
+sc_election_failover_seconds_bucket{le="0.5"} 0
+sc_election_failover_seconds_bucket{le="1"} 0
+sc_election_failover_seconds_bucket{le="2"} 0
+sc_election_failover_seconds_bucket{le="4"} 0
+sc_election_failover_seconds_bucket{le="8"} 0
+sc_election_failover_seconds_bucket{le="16"} 0
+sc_election_failover_seconds_bucket{le="32"} 0
+sc_election_failover_seconds_bucket{le="64"} 0
+sc_election_failover_seconds_bucket{le="128"} 0
+sc_election_failover_seconds_bucket{le="+Inf"} 0
+sc_election_failover_seconds_sum 0
+sc_election_failover_seconds_count 0
+# HELP sc_election_stepdowns_total Times this coordinator stopped being the leader.
+# TYPE sc_election_stepdowns_total counter
+sc_election_stepdowns_total 0
+# HELP sc_election_term Current election term of this coordinator.
+# TYPE sc_election_term gauge
+sc_election_term 3
+# HELP sc_elections_started_total Elections this coordinator started.
+# TYPE sc_elections_started_total counter
+sc_elections_started_total 0
+# HELP sc_elections_won_total Elections this coordinator won and then started to lead.
+# TYPE sc_elections_won_total counter
+sc_elections_won_total 0
+# HELP sc_gossip_detection_seconds Time from the last contact with a member to marking it dead.
+# TYPE sc_gossip_detection_seconds histogram
+sc_gossip_detection_seconds_bucket{le="0.5"} 0
+sc_gossip_detection_seconds_bucket{le="1"} 0
+sc_gossip_detection_seconds_bucket{le="2"} 0
+sc_gossip_detection_seconds_bucket{le="4"} 0
+sc_gossip_detection_seconds_bucket{le="8"} 2
+sc_gossip_detection_seconds_bucket{le="16"} 7
+sc_gossip_detection_seconds_bucket{le="32"} 7
+sc_gossip_detection_seconds_bucket{le="64"} 7
+sc_gossip_detection_seconds_bucket{le="128"} 7
+sc_gossip_detection_seconds_bucket{le="256"} 7
+sc_gossip_detection_seconds_bucket{le="+Inf"} 7
+sc_gossip_detection_seconds_sum 58.425312165
+sc_gossip_detection_seconds_count 7
+# HELP sc_gossip_indirect_probes_total Indirect ping requests sent to helper members.
+# TYPE sc_gossip_indirect_probes_total counter
+sc_gossip_indirect_probes_total 24
+# HELP sc_gossip_members Known members, by state.
+# TYPE sc_gossip_members gauge
+sc_gossip_members{state="alive"} 5
+sc_gossip_members{state="dead"} 6
+sc_gossip_members{state="suspect"} 0
+# HELP sc_gossip_ping_failures_total Direct pings with no valid ack.
+# TYPE sc_gossip_ping_failures_total counter
+sc_gossip_ping_failures_total 8
+# HELP sc_gossip_pings_total Direct pings sent.
+# TYPE sc_gossip_pings_total counter
+sc_gossip_pings_total 2740
+# HELP sc_gossip_refutations_total Times this node refuted a suspicion about itself.
+# TYPE sc_gossip_refutations_total counter
+sc_gossip_refutations_total 0
+# HELP sc_job_duration_seconds Time from job submission to the final result.
+# TYPE sc_job_duration_seconds histogram
+sc_job_duration_seconds_bucket{le="1"} 0
+sc_job_duration_seconds_bucket{le="2"} 0
+sc_job_duration_seconds_bucket{le="4"} 0
+sc_job_duration_seconds_bucket{le="8"} 0
+sc_job_duration_seconds_bucket{le="16"} 0
+sc_job_duration_seconds_bucket{le="32"} 0
+sc_job_duration_seconds_bucket{le="64"} 0
+sc_job_duration_seconds_bucket{le="128"} 0
+sc_job_duration_seconds_bucket{le="256"} 0
+sc_job_duration_seconds_bucket{le="512"} 0
+sc_job_duration_seconds_bucket{le="1024"} 0
+sc_job_duration_seconds_bucket{le="2048"} 0
+sc_job_duration_seconds_bucket{le="4096"} 0
+sc_job_duration_seconds_bucket{le="8192"} 0
+sc_job_duration_seconds_bucket{le="+Inf"} 0
+sc_job_duration_seconds_sum 0
+sc_job_duration_seconds_count 0
+# HELP sc_jobs_submitted_total Jobs submitted by clients.
+# TYPE sc_jobs_submitted_total counter
+sc_jobs_submitted_total 0
+# HELP sc_leases_dead_volunteer_total Leases released because gossip marked the volunteer dead.
+# TYPE sc_leases_dead_volunteer_total counter
+sc_leases_dead_volunteer_total 0
+# HELP sc_leases_expired_total Leases released because they expired.
+# TYPE sc_leases_expired_total counter
+sc_leases_expired_total 0
+# HELP sc_registrations_rejected_total Volunteer registrations rejected for a bad token.
+# TYPE sc_registrations_rejected_total counter
+sc_registrations_rejected_total 0
+# HELP sc_replication_errors_total Changes that could not be replicated.
+# TYPE sc_replication_errors_total counter
+sc_replication_errors_total 0
+# HELP sc_replication_seconds Time until enough backups have a table change.
+# TYPE sc_replication_seconds histogram
+sc_replication_seconds_bucket{le="0.0005"} 0
+sc_replication_seconds_bucket{le="0.001"} 0
+sc_replication_seconds_bucket{le="0.002"} 0
+sc_replication_seconds_bucket{le="0.004"} 0
+sc_replication_seconds_bucket{le="0.008"} 0
+sc_replication_seconds_bucket{le="0.016"} 0
+sc_replication_seconds_bucket{le="0.032"} 0
+sc_replication_seconds_bucket{le="0.064"} 0
+sc_replication_seconds_bucket{le="0.128"} 0
+sc_replication_seconds_bucket{le="0.256"} 0
+sc_replication_seconds_bucket{le="0.512"} 0
+sc_replication_seconds_bucket{le="1.024"} 0
+sc_replication_seconds_bucket{le="2.048"} 0
+sc_replication_seconds_bucket{le="4.096"} 0
+sc_replication_seconds_bucket{le="+Inf"} 0
+sc_replication_seconds_sum 0
+sc_replication_seconds_count 0
+# HELP sc_replication_snapshots_restored_total Table snapshots this coordinator loaded from another coordinator.
+# TYPE sc_replication_snapshots_restored_total counter
+sc_replication_snapshots_restored_total 3
+# HELP sc_replication_snapshots_served_total Table snapshots this coordinator sent to another coordinator.
+# TYPE sc_replication_snapshots_served_total counter
+sc_replication_snapshots_served_total 3
+# HELP sc_requests_rejected_total Volunteer requests rejected for a missing or wrong session secret.
+# TYPE sc_requests_rejected_total counter
+sc_requests_rejected_total 0
+# HELP sc_results_received_total Results sent by volunteers.
+# TYPE sc_results_received_total counter
+sc_results_received_total 0
+# HELP sc_units_accepted_total Units with an accepted output.
+# TYPE sc_units_accepted_total counter
+sc_units_accepted_total 0
+# HELP sc_units_assigned_total Unit leases given to volunteers.
+# TYPE sc_units_assigned_total counter
+sc_units_assigned_total 0
+# HELP sc_units_without_volunteer Open units that need another volunteer, but every registered volunteer has already run them.
+# TYPE sc_units_without_volunteer gauge
+sc_units_without_volunteer 0
+# HELP sc_volunteers_blocked_total Volunteers blocked because their trust fell below the minimum.
+# TYPE sc_volunteers_blocked_total counter
+sc_volunteers_blocked_total 0
+# HELP sc_volunteers_registered_total Volunteer registrations.
+# TYPE sc_volunteers_registered_total counter
+sc_volunteers_registered_total 0
+# HELP sc_votes_no_majority_total Voting rounds with no majority, after which a unit got more copies.
+# TYPE sc_votes_no_majority_total counter
+sc_votes_no_majority_total 0
+# HELP sc_wrong_results_total Results that disagreed with the accepted output.
+# TYPE sc_wrong_results_total counter
+sc_wrong_results_total 0
