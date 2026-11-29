@@ -32,30 +32,30 @@ State: ☐ not started · ◐ draft · ☑ done. Pages are a budget, without fig
 | # | Section | Owner | Pages | Sources | State |
 | --- | --- | --- | ---: | --- | :---: |
 | 1 | Cover page: names, student IDs, emails | Kushagra (collects from all) | — | Each person sends their ID and email | ☑ all 3 (2026-11-25) |
-| 2 | Goals and motivation | Tejas | 0.5 | `docs/proposal.md` §1–2, `site/index.html` | ◐ full draft (2026-11-25), review on 12-01 |
-| 3 | Distributed systems challenges addressed | Abhishek | 0.5 | `docs/proposal.md` §2, `AGENTS.md` design decisions | ◐ full draft (2026-11-25), review on 12-01 |
-| 4 | Literature review | Each person: own papers | 2.4 | Proposal §3 and references | ◐ full draft (2026-11-25), review on 12-01 |
-| 4a | — BOINC [1], [5] | Tejas | 0.8 | | ◐ full draft (2026-11-25), review on 12-01 |
-| 4b | — SWIM [2], VECA [6] | Kushagra | 0.8 | | ◐ full draft (2026-11-25), review on 12-01 |
-| 4c | — Bully [3], VECTrust [4] | Abhishek | 0.8 | | ◐ full draft (2026-11-25), review on 12-01 |
-| 5.1 | Design goals per challenge | Split, see below | 1.2 | `AGENTS.md`, module READMEs | ◐ full draft (2026-11-25), review on 12-01 |
-| 5.2 | Key components and algorithms | Each person: own algorithms | 1.5 | `internal/*/README.md` | ◐ full draft (2026-11-25), review on 12-01 |
-| 5.3 | Architecture and design UML (D1–D6) | Abhishek (text); diagrams below | 0.3 | `internal/coordinator/README.md`, `proto/README.md` | ◐ full draft (2026-11-25), review on 12-01 |
-| 6.1 | Why the approach is good: intuition, correctness, complexity | Each person: own algorithms | 1.2 | Papers, code, tests | ◐ full draft (2026-11-25), review on 12-01 |
-| 6.2 | Fault tolerance, performance, scalability, consistency, concurrency, security | Split, see below | 0.9 | `docs/test-results.md`, `results/load.csv` | ◐ full draft (2026-11-25), review on 12-01 |
-| 7.1 | Architectural style | Kushagra | 0.3 | `AGENTS.md` code layout, `coordinator.Deps` | ◐ full draft (2026-11-25), review on 12-01 |
-| 7.2 | Implementation UML (I1–I3) | Diagrams below | — | Code | ◐ full draft (2026-11-25), review on 12-01 |
-| 7.3 | Software components and how they interact (gRPC) | Kushagra | 0.4 | `proto/sparecycles/v1/sparecycles.proto`, `internal/leaderclient` | ◐ full draft (2026-11-25), review on 12-01 |
-| 8.1 | Success scenario with screenshots | Tejas | 0.2 | TC-01 in `docs/test-results.md` | ◐ full draft (2026-11-25), review on 12-01 |
+| 2 | Goals and motivation | Tejas | 0.5 | `docs/proposal.md` §1–2, `site/index.html` | ☑ final (read by all three, 2026-11-28) |
+| 3 | Distributed systems challenges addressed | Abhishek | 0.5 | `docs/proposal.md` §2, `AGENTS.md` design decisions | ☑ final (read by all three, 2026-11-28) |
+| 4 | Literature review | Each person: own papers | 2.4 | Proposal §3 and references | ☑ final (read by all three, 2026-11-28) |
+| 4a | — BOINC [1], [5] | Tejas | 0.8 | | ☑ final (read by all three, 2026-11-28) |
+| 4b | — SWIM [2], VECA [6] | Kushagra | 0.8 | | ☑ final (read by all three, 2026-11-28) |
+| 4c | — Bully [3], VECTrust [4] | Abhishek | 0.8 | | ☑ final (read by all three, 2026-11-28) |
+| 5.1 | Design goals per challenge | Split, see below | 1.2 | `AGENTS.md`, module READMEs | ☑ final (read by all three, 2026-11-28) |
+| 5.2 | Key components and algorithms | Each person: own algorithms | 1.5 | `internal/*/README.md` | ☑ final (read by all three, 2026-11-28) |
+| 5.3 | Architecture and design UML (D1–D6) | Abhishek (text); diagrams below | 0.3 | `internal/coordinator/README.md`, `proto/README.md` | ☑ final (read by all three, 2026-11-28) |
+| 6.1 | Why the approach is good: intuition, correctness, complexity | Each person: own algorithms | 1.2 | Papers, code, tests | ☑ final (read by all three, 2026-11-28) |
+| 6.2 | Fault tolerance, performance, scalability, consistency, concurrency, security | Split, see below | 0.9 | `docs/test-results.md`, `results/load.csv` | ☑ final (read by all three, 2026-11-28) |
+| 7.1 | Architectural style | Kushagra | 0.3 | `AGENTS.md` code layout, `coordinator.Deps` | ☑ final (read by all three, 2026-11-28) |
+| 7.2 | Implementation UML (I1–I3) | Diagrams below | — | Code | ☑ final (read by all three, 2026-11-28) |
+| 7.3 | Software components and how they interact (gRPC) | Kushagra | 0.4 | `proto/sparecycles/v1/sparecycles.proto`, `internal/leaderclient` | ☑ final (read by all three, 2026-11-28) |
+| 8.1 | Success scenario with screenshots | Tejas | 0.2 | TC-01 in `docs/test-results.md` | ☑ final (read by all three, 2026-11-28) |
 | 8.2a | Failure: volunteer crash | Kushagra | 0.25 | `make fail-volunteer`, TC-02 | ☑ |
-| 8.2b | Failure: faulty volunteer | Tejas | 0.25 | `make fail-faulty`, TC-03 | ◐ full draft (2026-11-25), review on 12-01 |
-| 8.2c | Failure: leader crash | Abhishek | 0.25 | `make fail-leader`, TC-04 (after #13, #14) | ◐ full draft (2026-11-25), review on 12-01 |
-| 9 | Growth rate of the major algorithms | Each person: own algorithms | 0.6 | 6.1 | ◐ full draft (2026-11-25), review on 12-01 |
-| 9.1 | Overall result and reflection on design decisions | Abhishek | 0.3 | All | ◐ full draft (2026-11-25), review on 12-01 |
-| 9.2–9.3 | Metrics, comparison with the baseline, throughput and latency | Kushagra | 0.7 | `results/load.csv`, TC-07, TC-08, `docs/observability.md` | ◐ full draft (2026-11-25), review on 12-01 |
-| 10 | Test cases and results (at least 5) | Tejas (each adds own cases) | 0.6 | `docs/test-results.md` | ◐ full draft (2026-11-25), review on 12-01 |
-| 11 | Conclusions, lessons learned, improvements | Abhishek | 0.4 | All | ◐ full draft (2026-11-25), review on 12-01 |
-| — | References (IEEE style) | Kushagra | — | Proposal §7 | ◐ full draft (2026-11-25), review on 12-01 |
+| 8.2b | Failure: faulty volunteer | Tejas | 0.25 | `make fail-faulty`, TC-03 | ☑ final (read by all three, 2026-11-28) |
+| 8.2c | Failure: leader crash | Abhishek | 0.25 | `make fail-leader`, TC-04 (after #13, #14) | ☑ final (read by all three, 2026-11-28) |
+| 9 | Growth rate of the major algorithms | Each person: own algorithms | 0.6 | 6.1 | ☑ final (read by all three, 2026-11-28) |
+| 9.1 | Overall result and reflection on design decisions | Abhishek | 0.3 | All | ☑ final (read by all three, 2026-11-28) |
+| 9.2–9.3 | Metrics, comparison with the baseline, throughput and latency | Kushagra | 0.7 | `results/load.csv`, TC-07, TC-08, `docs/observability.md` | ☑ final (read by all three, 2026-11-28) |
+| 10 | Test cases and results (at least 5) | Tejas (each adds own cases) | 0.6 | `docs/test-results.md` | ☑ final (read by all three, 2026-11-28) |
+| 11 | Conclusions, lessons learned, improvements | Abhishek | 0.4 | All | ☑ final (read by all three, 2026-11-28) |
+| — | References (IEEE style) | Kushagra | — | Proposal §7 | ☑ final (read by all three, 2026-11-28) |
 
 **Total:** about 13 pages. **Per person:** Kushagra about 4.0, Tejas about 4.0, Abhishek about 4.1.
 
