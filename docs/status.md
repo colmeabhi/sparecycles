@@ -25,7 +25,7 @@ All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). Next: review the report 
 
 | Issue | Due | Next step | Blocked by |
 | --- | --- | --- | --- |
-| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 closes it when it merges. | — |
+| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 merged and closed it. | — |
 
 #13 and #14 are done (#37, #38), and the AWS run is done (TC-17). Also: review the report sections on election and replication, and read your slides and notes in the shared deck.
 

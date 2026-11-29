@@ -266,7 +266,7 @@ Every change to the task table reaches a backup before the leader applies it.
 - More volunteers: 72 → 92 → 112 units/s (1, 2, 4 volunteers, 1 copy).
 - 3 copies per unit, 2 must agree: 76 units/s with 4 volunteers, 32% less.
 - More users: throughput is flat after 2 clients; job time grows from 1.6 s to 4.5 s.
-- 16 of 16 test cases pass. A new leader takes over in 2.5 s.
+- 17 of 17 test cases pass. A new leader takes over in 2.5 s, also on AWS.
 
 **Speaker notes:**
 
@@ -291,11 +291,11 @@ The numbers come from `make load-sweep` and `scripts/load.sh 4 8 C full` on 2026
 - Catch-up that waits for a majority of coordinators.
 - TLS on all connections.
 - Availability forecasting, as in VECA.
-- A full run on AWS across 3 availability zones.
+- Longer AWS runs, under load and with spot interruptions.
 
 **Speaker notes:**
 
-> Some next steps. Our trust scores could let trusted volunteers run units with fewer copies, which would cut the cost of voting. Cancelling the third copy once two agree would save more work. A new leader's catch-up should wait for a majority of coordinators. TLS would protect the session secrets. We could also forecast availability, as VECA does. And we want a full run of the Terraform deployment across three AWS zones.
+> Some next steps. Our trust scores could let trusted volunteers run units with fewer copies, which would cut the cost of voting. Cancelling the third copy once two agree would save more work. A new leader's catch-up should wait for a majority of coordinators. TLS would protect the session secrets. We could also forecast availability, as VECA does. And we ran on AWS across three zones once; longer runs there, under load and with spot interruptions, would show the cost on a real network.
 
 ## Slide 14: Summary (Tejas, 0:20)
 
@@ -306,9 +306,9 @@ The numbers come from `make load-sweep` and `scripts/load.sh 4 8 C full` on 2026
 **On the slide:**
 
 - Correct results despite 3 failures: a dead volunteer is found in 2.9 s, a liar is outvoted and blocked, a new leader takes over in 2.5 s.
-- 6 distributed algorithms and the security layer, written from scratch. 16 of 16 test cases pass.
+- 6 distributed algorithms and the security layer, written from scratch. 17 of 17 test cases pass, one of them on AWS.
 - The cost is measured: 3 copies with voting cost 32% of throughput with 4 volunteers.
 
 **Speaker notes:**
 
-> To sum up. SpareCycles gives correct results when volunteers leave, when they lie, and when the leader crashes. We wrote six distributed algorithms and the security layer ourselves, and all sixteen test cases pass. And we measured the price: voting costs about a third of the throughput. Thank you.
+> To sum up. SpareCycles gives correct results when volunteers leave, when they lie, and when the leader crashes. We wrote six distributed algorithms and the security layer ourselves, and all seventeen test cases pass, including a run on AWS. And we measured the price: voting costs about a third of the throughput. Thank you.
