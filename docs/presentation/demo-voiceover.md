@@ -2,11 +2,11 @@
 
 The voiceover for the recorded demo (slide 11). The demo video and the voice are recorded separately and joined in the video editor.
 
-- **Video:** 3 minutes 15 seconds in the recorded run of 2026-12-02 (parts: 0:27, 0:43, 0:37, 0:49, 0:39). A runner types each command and runs it for real on one laptop, with fixed pauses for the voice.
+- **Video:** 3 minutes 15 seconds in the timed run of 2026-12-02 (parts: 0:27, 0:43, 0:37, 0:49, 0:39). A runner types each command and runs it for real on one laptop, with fixed pauses for the voice.
 - **Voice:** about 3 minutes 15 seconds at a calm pace (about 150 words per minute). Each part has a cue: start that sentence when the cue appears on the screen.
-- Numbers change a little from run to run. The text uses wording that fits the recorded run: the volunteer was declared dead after 3.0 s, the faulty volunteer was blocked at trust 0.25, node 2 became leader in term 3, and all 8 load jobs finished. Read the throughput from your video.
+- Numbers change a little from run to run. The text uses wording that fits the timed run: the volunteer was declared dead after 3.0 s, the faulty volunteer was blocked at trust 0.25, node 2 became leader in term 3, and all 8 load jobs finished. Read the throughput from your video.
 
-Times are from the recorded run on 2026-12-02. "+0:05" means 5 seconds after the part's blue banner appears.
+Times are from the timed run on 2026-12-02. Check the sentences against your own video, because the numbers can change a little. "+0:05" means 5 seconds after the part's blue banner appears.
 
 ## Before you start
 
