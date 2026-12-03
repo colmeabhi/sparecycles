@@ -50,24 +50,24 @@ The report is in `docs/report/` (about 13 pages of text and 22 pages with figure
 
 ## 4. Recorded presentation (about 15 minutes)
 
-All 14 slides are drafted with speaker notes and images in `docs/presentation/` (2026-11-25). Check these items after the recording.
+Recorded on 2026-12-03: 14 slides and a 6-part demo, 15:25 in total.
 
-- [ ] Introduce the project and the problem.
-- [ ] Related work.
-- [ ] Key design choices and how they relate to the distributed systems challenges.
-- [ ] Components, architecture and features.
-- [ ] Live demo: crash a node, scale concurrent access, show performance as users increase.
-- [ ] Evaluation with metrics.
-- [ ] Next steps.
-- [ ] Summary of key points.
+- [x] Introduce the project and the problem.
+- [x] Related work.
+- [x] Key design choices and how they relate to the distributed systems challenges.
+- [x] Components, architecture and features.
+- [x] Live demo: crash a node, scale concurrent access, show performance as users increase.
+- [x] Evaluation with metrics.
+- [x] Next steps.
+- [x] Summary of key points.
 
 ## 5. Submission (one per team)
 
 - [ ] Final report.
-- [ ] Recorded presentation and demo.
-- [ ] Presentation slides.
+- [ ] Recorded presentation and demo. *([Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) ready; submit it.)*
+- [ ] Presentation slides. *([PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view) ready; submit it.)*
 - [ ] Code.
-- [ ] Submission README: setup and compile steps, step-by-step run instructions, and the division of work for each student. *(In `docs/submission.md`, up to date on 2026-11-25 with all PRs and an AWS step; final after its "Before you submit" list: AWS run, owner check, links.)*
+- [x] Submission README: setup and compile steps, step-by-step run instructions, and the division of work for each student. *(`docs/submission.md`, final on 2026-12-03)*
 
 ## 6. Literature knowledge
 

@@ -12,9 +12,9 @@ This file is the README for the course submission. It has 2 parts, as the course
 
 | Item | Where |
 | --- | --- |
-| Final report (IEEE, PDF) | `docs/report/build/main.pdf` (build it with step 7 below) — *link to the uploaded PDF: to do* |
-| Recorded presentation and demo | *Link: to do* |
-| Presentation slides (PDF) | Made in Google Slides; source text and images in `docs/presentation/` — *link to the exported PDF: to do* |
+| Final report (IEEE, PDF) | Submitted separately (due 2026-12-04). To build it, use step 7 below; the PDF is `docs/report/build/main.pdf` |
+| Recorded presentation and demo | [Video, 15 minutes](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) (sign in with an SJSU account) |
+| Presentation slides (PDF) | [Slides PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view) (sign in with an SJSU account); source text and images in `docs/presentation/` |
 | Code | This repository |
 | This README | `docs/submission.md` |
 
@@ -207,7 +207,7 @@ cp .env.example .env
 
 ## 2. Division of work
 
-The team divided the work evenly. Each student owns 2 papers, 2 or 3 algorithms with their tests, metrics and failure scenario, and an equal share of the report and the presentation. All 3 students share the testing.
+The team divided the work evenly. Each student owns 2 papers, 2 or 3 algorithms with their tests, metrics and failure scenario, and a share of the report and the presentation. All 3 students share the testing.
 
 ### Summary
 
@@ -240,7 +240,7 @@ Each algorithm is a Go package behind an interface. The base version has a simpl
 
 ### Report
 
-The full plan with page budgets is in [report/outline.md](report/outline.md). Each student writes about 4 pages.
+The full plan with page budgets is in [report/outline.md](report/outline.md). The table shows the owner of each part. All 3 students read and edited the full report.
 
 | Section | Kushagra | Tejas | Abhishek |
 | --- | --- | --- | --- |
@@ -256,26 +256,14 @@ The full plan with page budgets is in [report/outline.md](report/outline.md). Ea
 
 ### Presentation
 
-The full plan is in [presentation/outline.md](presentation/outline.md). Each student speaks about 5 minutes.
+The presentation is one recorded video: 14 slides, with the demo after slide 11. Kushagra speaks on the slides. Each student speaks in their own parts of the demo.
 
-| Student | Slides |
-| --- | --- |
-| Kushagra | 4 (SWIM, VECA), 9 Gossip and security, 11 Live demo (drives; narrates the volunteer crash and scaling), 12 Evaluation |
-| Tejas | 1 Title, 2 Problem, 3 Goals, 4 (BOINC), 8 Leases, voting and resource discovery, 11 (narrates the faulty volunteer), 14 Summary |
-| Abhishek | 4 (Bully, VECTrust), 5 Architecture, 6 Life of a job, 7 Design choices, 10 Election and replication, 11 (narrates the leader crash), 13 Next steps |
+| Student | Slide topics they own | Speaks in the video |
+| --- | --- | --- |
+| Kushagra | 4 (SWIM, VECA), 9 Gossip and security, 12 Evaluation | All 14 slides; demo parts 1 (one job) and 2 (volunteer crash) |
+| Tejas | 1 Title, 2 Problem, 3 Goals, 4 (BOINC), 8 Leases, voting and resource discovery, 14 Summary | Demo parts 3 (faulty volunteer) and 5 (more volunteers and users) |
+| Abhishek | 4 (Bully, VECTrust), 5 Architecture, 6 Life of a job, 7 Design choices, 10 Election and replication, 13 Next steps | Demo parts 4 (leader crash) and 6 (AWS) |
 
 ### Shared work
 
 All 3 students share the test cases in [test-results.md](test-results.md) and the final editing of the report and the slides. Each student adds the test cases for their own algorithms.
-
-## Before you submit
-
-Remove this section after the last item is done.
-
-- [x] Each algorithm row in "Code" has a merged pull request. *(2026-11-25)*
-- [x] `make fail-volunteer`, `make fail-faulty` and `make fail-leader` print `PASS`. *(checked on `main`, 2026-11-25)*
-- [x] Step 8 describes the AWS run. *(2026-11-25)*
-- [x] Do the first real AWS run (#15). *(2026-11-28, TC-17; the steps in step 8 worked as written)*
-- [ ] Check that the report and slide owners in "Division of work" match the final versions. The tables show the planned owners; all 3 students edited the full report and the deck.
-- [ ] Add the links to the report PDF, the recording and the slides PDF in "What is in the submission".
-- [ ] Remove this section.

@@ -3,22 +3,22 @@
 Read this file right after `AGENTS.md`. It says what is left, who does it next, and what blocks it.
 GitHub issues hold the task details. This file only summarizes and links.
 
-**Updated:** 2026-12-02 · **Update it in every PR** (see the definition of done in `AGENTS.md`).
+**Updated:** 2026-12-03 · **Update it in every PR** (see the definition of done in `AGENTS.md`).
 
 ## Now
 
 | Deadline | Date | Days left |
 | --- | --- | ---: |
-| Code and recorded presentation | 2026-12-03 | 1 |
-| Final report | 2026-12-04 | 2 |
+| Code and recorded presentation | 2026-12-03 | 0 |
+| Final report | 2026-12-04 | 1 |
 
-**State:** the base platform, gossip, security (now with session secrets, #35), scripts and the product page are done. All 4 of Tejas's issues are merged: lease expiry (#6, PR #31), majority voting (#7, PR #32), resource discovery (#8, PR #33) and the Monte Carlo workload (#9, PR #34). Bully election (#37), replication (#38) and the Terraform files (#39) are merged, and the first real AWS run passed (TC-17, 2026-11-28). The report in `docs/report/` is final: all three read it on 2026-11-28 (every section, all 9 diagrams and 5 screenshots, cover page complete). The slides are in a shared Google Slides deck (#46).
+**State:** the base platform, gossip, security (now with session secrets, #35), scripts and the product page are done. All 4 of Tejas's issues are merged: lease expiry (#6, PR #31), majority voting (#7, PR #32), resource discovery (#8, PR #33) and the Monte Carlo workload (#9, PR #34). Bully election (#37), replication (#38) and the Terraform files (#39) are merged, and the first real AWS run passed (TC-17, 2026-11-28). The report in `docs/report/` is final: all three read it on 2026-11-28 (every section, all 9 diagrams and 5 screenshots, cover page complete). The presentation is recorded (15:25), and the video and the slides PDF are in Google Drive. Next: submit them today, and the report on 12-04.
 
 ## Per person
 
 ### Tejas (`Tejas-Chakkarwar`)
 
-All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). The report review is done. Next: read your slides and notes in the shared deck, and the run-through on 12-01 (see "All three").
+All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). The report review and the demo recording are done.
 
 ### Abhishek (`colmeabhi`)
 
@@ -26,7 +26,7 @@ All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). The report review is don
 | --- | --- | --- | --- |
 | [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 merged and closed it. | — |
 
-#13 and #14 are done (#37, #38), and the AWS run is done (TC-17). The report review is done. Next: read your slides and notes in the shared deck, and the run-through on 12-01.
+#13 and #14 are done (#37, #38), and the AWS run is done (TC-17). The report review and the demo recording are done.
 
 ### Kushagra (`Kushagrabainsla`)
 
@@ -34,7 +34,7 @@ Issues #10, #11, #12 and #35 (session secrets) are done. Next:
 
 - The "after merge" steps for #31 to #34, #37 and #38 are done (PR #41): new load sweep, `loadgen` default, short lease in `fail-leader.sh`, TC-03 and TC-04 rerun on `main`, diagram I1 and slide 12.
 - Report: final (PR #42, read by all three on 2026-11-28). Every claim was checked against the code and the run records. Next: submit the PDF on 12-04.
-- Presentation: all 14 slides are drafted (PR #43), and all 5 demo parts were checked on `main` (PR #44). The demo runner and the voiceover are ready (2026-12-02, PR #52). Next: record 6 clips, one per part plus AWS, each with its owner speaking (`presentation/demo-voiceover.md`), then join them.
+- Presentation: recorded and joined with the demo (2026-12-03). Next: submit the video, the slides PDF, the code link and the README link.
 - Prometheus figure for report 9.3 is done (PR #45). Its Docker run found and fixed unbounded task-table memory.
 
 ### All three
@@ -43,8 +43,8 @@ Issues #10, #11, #12 and #35 (session secrets) are done. Next:
 | --- | --- | --- |
 | Final report (IEEE, 10 to 15 pages) | 12-04 | **Final.** All three read it on 2026-11-28. `docs/report/` (`make report`): about 13 pages of text, 22 with figures; all 3 IDs and emails on the cover page; no `\todo` marks; the AWS results (TC-17) in the abstract and sections I, IV-C, IX and X. Next: on 12-04, build the PDF with `make report` and submit it. |
 | UML diagrams (6 design, 3 implementation) | 12-04 | All 9 done (D1 to D6, I1 to I3), drawn from the code. |
-| Recorded presentation (about 15 min) and slides | 12-03 | All 14 slides are drafted in [slides.md](presentation/slides.md), with speaker notes and an image for each slide in `presentation/visuals/` (PR #43). The notes take about 10.5 min and the demo 3.5 min. The deck is in Google Slides ("SpareCycles presentation" in Kushagra's Drive, built 2026-11-25 with all 14 images and speaker notes; slide 11 got its own image). Tejas and Abhishek have edit access (2026-11-25). The demo is 6 clips of about 4 min in total: Kushagra parts 1 and 2, Tejas parts 3 and 5, Abhishek part 4 and AWS. Each owner speaks while the clip is recorded ([demo-voiceover.md](presentation/demo-voiceover.md)). Next: record the slides (about 10.5 min, each speaker their own slides), put the demo after slide 11, and export the deck as a PDF. Speakers: Tejas 1, 2, 3, 4 (BOINC), 8, 14; Kushagra 4 (SWIM, VECA), 9, 11, 12; Abhishek 4 (Bully, VECTrust), 5, 6, 7, 10, 13. Demo steps: [demo-script.md](presentation/demo-script.md). |
-| Submission README (setup and division of work) | 12-03 | [docs/submission.md](submission.md) is up to date (2026-11-25): all PRs, the 3 failure demos pass, Docker with 3 coordinators, and an AWS step. Left in its "Before you submit" list: the team agrees on the report and slide owners, and the 3 links (report PDF, recording, slides PDF). |
+| Recorded presentation (about 15 min) and slides | 12-03 | **Ready.** [Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) (15:25) and [slides PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view), shared with SJSU accounts. Next: submit both. |
+| Submission README (setup and division of work) | 12-03 | **Final.** [docs/submission.md](submission.md) has the links and who spoke in which part. Next: submit its link. |
 
 ## Waiting on
 
@@ -67,6 +67,7 @@ Do these right after the named PR merges, in the same day:
 
 | Date | PR | What |
 | --- | --- | --- |
+| 2026-12-03 | — | Presentation recorded: 14 slides and a 6-part demo with AWS; video and slides PDF in Google Drive; slide 11 and the slide 4 title updated; submission README final |
 | 2026-12-02 | [#52](https://github.com/colmeabhi/sparecycles/pull/52) | Demo timed for a video with a later voice (all 5 parts pass, 3:15); voiceover text with cues in `presentation/demo-voiceover.md`. The video is still to be recorded |
 | 2026-11-28 | [#51](https://github.com/colmeabhi/sparecycles/pull/51) | Report final: all three read it; outline, grading checklist and status updated; product page roadmap says the report is final |
 | 2026-11-28 | [#50](https://github.com/colmeabhi/sparecycles/pull/50) | After TC-17: report IX and slides 12 and 14 say 17 test cases; slide 13 lists longer AWS runs under load instead of the first AWS run. The Google Slides deck has the same changes (images and notes of slides 12 to 14) |
