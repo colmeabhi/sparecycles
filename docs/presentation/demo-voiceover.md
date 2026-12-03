@@ -15,7 +15,7 @@ Join the clips in this order. The total is about 4 minutes.
 
 ## Before you start
 
-1. Open Terminal in the repo folder. Make the window large, and press Cmd and + three times for a large font.
+1. Open Terminal in the repo folder (`cd` into it). Make the window large, but do not use full screen: in full screen, the image in clip 1 opens outside the recording. Press Cmd and + three times for a large font.
 2. Run `make build` once.
 3. Press Cmd+Shift+5. In **Options**, set **Save to** to Desktop, set **Microphone** to the built-in microphone, and turn off **Show Floating Thumbnail**.
 4. Turn on Do Not Disturb.
@@ -40,7 +40,13 @@ If something fails, record the clip again.
 
 **Say first:**
 
-> Hi, I am Kushagra. I built the base system, the gossip membership and the failure detection. SpareCycles runs the same way on one machine, in Docker containers, or across machines on AWS EC2. Every coordinator and every volunteer is its own process, and they talk only over the network with gRPC. For the first five clips, we run all the nodes on this laptop, so you can see every failure clearly. At the end, we show the same system in the cloud. First, a normal job.
+> Hi, I am Kushagra. I built the base system, gossip and failure detection.
+>
+> SpareCycles can run on one laptop, in Docker, or on AWS. Every node is a separate program. The nodes talk only over the network.
+>
+> In this demo, we run all the nodes on this laptop. This way, you can see each failure clearly. At the end, we show the same system on AWS.
+>
+> Let us start with a normal job.
 
 **Paste:**
 
@@ -56,11 +62,13 @@ open result.png
 
 **Say while it runs:**
 
-> We start one coordinator and two volunteers. The coordinator becomes the leader, and the volunteers register with it. Then a client submits a fractal image job. The leader cuts it into sixteen units and sends each unit to both volunteers. The leader keeps a result only when the two copies agree.
+> We start one coordinator and two volunteers. The coordinator becomes the leader.
+>
+> Now a client sends a job. The job is a fractal image. The leader cuts it into sixteen pieces. Both volunteers compute every piece. The leader keeps a piece only if the two answers match.
 
 **Say at the end** (the image opens):
 
-> The job finished in about one second, and the leader joined the pieces into this image.
+> The job took about one second. Here is the final image.
 
 **After the recording:** close the image, and stop the 3 processes:
 
@@ -82,11 +90,13 @@ make fail-volunteer
 
 **Say while it runs:**
 
-> The script starts a coordinator, two volunteers and a big job of two hundred fifty-six units. Then it kills volunteer A with kill minus nine, so the volunteer has no chance to say goodbye. Volunteer A stops answering the gossip pings. The other nodes first mark it as suspect, and then as dead.
+> This script starts a coordinator, two volunteers and a big job. Then it kills volunteer A suddenly. Volunteer A cannot say goodbye.
+>
+> The nodes check on each other all the time with gossip. Volunteer A stops answering. So the others mark it as suspect, and then as dead.
 
 **Say at the end** (`PASS`):
 
-> It was declared dead in about three seconds. The leader released its unit at once, volunteer B took it over, and the job finished. Without gossip, that unit would wait three minutes for its lease to run out.
+> Volunteer A was marked dead in about three seconds. Its work went to volunteer B right away, and the job finished. Without gossip, that work would wait three minutes.
 
 ---
 
