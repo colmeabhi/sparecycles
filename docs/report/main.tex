@@ -1,6 +1,15 @@
 % SpareCycles final report. Build: make report (or upload docs/report/ to Overleaf).
 \documentclass[conference]{IEEEtran}
 
+% Tectonic (XeTeX) does not have the Times fonts of IEEEtran and drops bold, italic and code text.
+% Load the same fonts as OpenType files. pdfLaTeX (Overleaf) keeps its own fonts.
+\usepackage{iftex}
+\ifPDFTeX\else
+  \usepackage[no-math]{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.85]
+\fi
+
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -31,6 +40,7 @@
 \graphicspath{{diagrams/}{screenshots/}}
 
 \begin{document}
+\bstctlcite{bstcontrol}
 
 \title{SpareCycles: A Fault-Tolerant Volunteer Computing Platform}
 
