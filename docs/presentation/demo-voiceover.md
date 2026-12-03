@@ -1,41 +1,36 @@
-# Demo voiceover
+# Demo recording script
 
-The voice text for the recorded demo (slide 11), ordered by person. Each demo part is one clip. The speaker talks while the clip is recorded, so the voice and the video are recorded together.
+The recorded demo for slide 11. It has 6 short clips. In each clip, one person pastes the commands into Terminal and reads the text out loud. The voice and the screen are recorded together.
 
-## Clip order
+| Clip | Part | Speaker |
+| --- | --- | --- |
+| 1 | One job | Kushagra |
+| 2 | A volunteer crashes | Kushagra |
+| 3 | A volunteer lies | Tejas |
+| 4 | The leader crashes | Abhishek |
+| 5 | More volunteers, more users | Tejas |
+| 6 | The same system on AWS EC2 | Abhishek |
 
-Put the clips in this order in the video editor. The order follows the flow of the demo: a normal job, then failures, then load, then the cloud.
+Join the clips in this order. The total is about 4 minutes.
 
-| Clip | Part | Speaker | Length (timed run, 2026-12-02) |
-| --- | --- | --- | --- |
-| 1 | One job | Kushagra | about 0:27 |
-| 2 | A volunteer crashes | Kushagra | about 0:43 |
-| 3 | A volunteer lies | Tejas | about 0:37 |
-| 4 | The leader crashes | Abhishek | about 0:49 |
-| 5 | More volunteers, more users | Tejas | about 0:39 |
-| 6 | The same system on AWS EC2 | Abhishek | about 0:45 |
+## Before you start
 
-Total: about 4 minutes.
+1. Open Terminal in the repo folder. Make the window large, and press Cmd and + three times for a large font.
+2. Run `make build` once.
+3. Press Cmd+Shift+5. In **Options**, set **Save to** to Desktop, set **Microphone** to the built-in microphone, and turn off **Show Floating Thumbnail**.
+4. Turn on Do Not Disturb.
 
 ## How to record one clip
 
-A runner types each command and runs it for real on one laptop, with fixed pauses for the voice. It runs one part per clip.
+1. Paste `clear` into Terminal.
+2. Press Cmd+Shift+5, choose "Record Selected Portion" around the Terminal window, and click **Record**.
+3. Read **Say first**.
+4. Paste the commands and press Enter.
+5. Read **Say while it runs**.
+6. When the output stops (it prints `PASS`, or the image opens), read **Say at the end**.
+7. Stop the recording in the menu bar. Rename the file on the Desktop, for example `clip-3-tejas.mov`.
 
-| Step | Action |
-| --- | --- |
-| 1 | Close other apps and turn on Do Not Disturb. |
-| 2 | Press Cmd+Shift+5. In **Options**, set **Save to** to Desktop, set **Microphone** to the built-in microphone, and turn off **Show Floating Thumbnail**. |
-| 3 | Open the runner for the part. Make the Terminal window large, and press Cmd and + three times for a large font. |
-| 4 | Choose "Record Selected Portion" around the Terminal window. For clip 1, include the middle of the screen: the fractal image opens there for 7 seconds. |
-| 5 | Click **Record**. Read the first lines of the clip. |
-| 6 | Click in the Terminal window and press Enter. Do not type until it prints "Demo finished". |
-| 7 | Stop the recording. Check that the `.mov` file is on the Desktop, and rename it, for example `clip-3-tejas.mov`. |
-
-## How to read the script
-
-- Read the normal text out loud. The lines in *italics* are cues: they say what to wait for on the screen. Do not read them.
-- Speak calmly. If the screen is not at the cue yet, stop and wait. If the screen is ahead of you, finish your sentence and go on.
-- The numbers are rounded ("about three seconds"), so they fit every run.
+If something fails, record the clip again.
 
 ---
 
@@ -43,39 +38,55 @@ A runner types each command and runs it for real on one laptop, with fixed pause
 
 ### Clip 1: One job
 
-*Before you press Enter:*
+**Say first:**
 
-Hi, I am Kushagra. I built the base system, the gossip membership and the failure detection.
+> Hi, I am Kushagra. I built the base system, the gossip membership and the failure detection. Everything in this demo runs on one laptop, and every node is a separate process. First, a normal job.
 
-*Press Enter. Wait for the blue banner "Part 1".*
+**Paste:**
 
-Everything in this demo runs on one laptop, and every node is a separate process. First, a normal job.
+```bash
+./bin/coordinator > /dev/null 2>&1 &
+sleep 1
+SC_VOLUNTEER_NAME=volunteer-1 ./bin/volunteer > /dev/null 2>&1 &
+SC_VOLUNTEER_NAME=volunteer-2 ./bin/volunteer > /dev/null 2>&1 &
+sleep 3
+./bin/client -out result.png
+open result.png
+```
 
-*Wait for the lines "became leader" and "volunteer registered".*
+**Say while it runs:**
 
-A coordinator starts and becomes the leader. Two volunteers register with it.
+> We start one coordinator and two volunteers. The coordinator becomes the leader, and the volunteers register with it. Then a client submits a fractal image job. The leader cuts it into sixteen units and sends each unit to both volunteers. The leader keeps a result only when the two copies agree.
 
-*Wait until the client command is typed.*
+**Say at the end** (the image opens):
 
-Now a client submits a fractal image job. The leader cuts it into sixteen units and sends each unit to both volunteers. The leader keeps a result only when the two copies agree.
+> The job finished in about one second, and the leader joined the pieces into this image.
 
-*Wait for the fractal image.*
+**After the recording:** close the image, and stop the 3 processes:
 
-The job finishes in about two seconds, and the leader joins the pieces into this image.
+```bash
+kill %1 %2 %3
+```
 
 ### Clip 2: A volunteer crashes
 
-*Press Enter. Wait for the blue banner "Part 2".*
+**Say first:**
 
-Now we break things. First, a volunteer crashes. The script starts a coordinator, two volunteers and a big job of two hundred fifty-six units. Then it kills volunteer A with kill minus nine, so the volunteer has no chance to say goodbye.
+> Now we break things. First, a volunteer crashes.
 
-*Wait until "make fail-volunteer" starts.*
+**Paste:**
 
-Volunteer A stops answering the gossip pings. The other nodes first mark it as suspect, and then as dead.
+```bash
+make fail-volunteer
+```
 
-*Wait for the lines "member dead" and "PASS".*
+**Say while it runs:**
 
-It was declared dead in about three seconds. The leader released its unit at once, volunteer B took it over, and the job finished. Without gossip, that unit would wait three minutes for its lease to run out.
+> The script starts a coordinator, two volunteers and a big job of two hundred fifty-six units. Then it kills volunteer A with kill minus nine, so the volunteer has no chance to say goodbye. Volunteer A stops answering the gossip pings. The other nodes first mark it as suspect, and then as dead.
+
+**Say at the end** (`PASS`):
+
+> It was declared dead in about three seconds. The leader released its unit at once, volunteer B took it over, and the job finished. Without gossip, that unit would wait three minutes for its lease to run out.
 
 ---
 
@@ -83,39 +94,49 @@ It was declared dead in about three seconds. The leader released its unit at onc
 
 ### Clip 3: A volunteer lies
 
-*Before you press Enter:*
+**Say first:**
 
-Hi, I am Tejas. I built the leases, the majority voting, the resource discovery and the Monte Carlo workload.
+> Hi, I am Tejas. I built the leases, the majority voting, the resource discovery and the Monte Carlo workload. Next, a volunteer that lies.
 
-*Press Enter. Wait for the blue banner "Part 3".*
+**Paste:**
 
-Next, a volunteer that lies. First, three honest volunteers compute a reference image. Then a fourth volunteer joins, and it sends wrong results on purpose.
+```bash
+make fail-faulty
+```
 
-*Wait until "make fail-faulty" starts.*
+**Say while it runs:**
 
-Every unit runs on three volunteers, and at least two of them must agree.
+> First, three honest volunteers compute a reference image. Then a fourth volunteer joins, and it sends wrong results on purpose. Every unit runs on three volunteers, and at least two of them must agree.
 
-*Wait for the lines "wrong result" and "volunteer blocked".*
+**Say at the end** (`PASS`):
 
-The faulty volunteer loses every vote, two to one. After its second wrong result, its trust falls to zero point two five, and the leader blocks it. The final image is exactly the same, byte for byte, as the honest reference.
+> The faulty volunteer lost every vote, two to one. After its second wrong result, its trust fell to zero point two five, and the leader blocked it. The final image is exactly the same, byte for byte, as the honest reference.
 
 ### Clip 5: More volunteers, more users
 
-*Before you press Enter:*
+**Say first:**
 
-Now, let us look at load.
+> Now, let us look at load.
 
-*Press Enter. Wait for the blue banner "Part 5".*
+**Paste:**
 
-Four users submit eight jobs at the same time to four volunteers. Every unit has three copies.
+```bash
+scripts/load.sh 4 8 4 full
+```
 
-*Wait for the line "job 1/8 done".*
+**Say while it runs:**
 
-That is five hundred twelve units, and the cluster votes on every one of them. The scheduler uses trust and speed, so the deciding copy of a unit goes to a volunteer with a good history.
+> Four users submit eight jobs at the same time to four volunteers. Every unit has three copies. That is five hundred twelve units, and the cluster votes on every one of them. The scheduler uses trust and speed, so the deciding copy of a unit goes to a volunteer with a good history.
 
-*Wait for the lines "throughput" and "PASS".*
+**Say at the end** (`PASS`):
 
-The cluster accepted about seventy units per second, and one job took about three seconds. The next slide shows how this changes with more volunteers and more users.
+> The cluster accepted about seventy units per second, and one job took about three seconds. The next slide shows how this changes with more volunteers and more users.
+
+**After the recording:** remove the demo row from the results file:
+
+```bash
+git restore results/load.csv
+```
 
 ---
 
@@ -123,38 +144,60 @@ The cluster accepted about seventy units per second, and one job took about thre
 
 ### Clip 4: The leader crashes
 
-*Before you press Enter:*
+**Say first:**
 
-Hi, I am Abhishek. I built the leader election, the task-table replication and the AWS deployment.
+> Hi, I am Abhishek. I built the leader election, the task-table replication and the AWS deployment. Now the hardest case: the leader crashes.
 
-*Press Enter. Wait for the blue banner "Part 4".*
+**Paste:**
 
-Now the hardest case: the leader crashes. We have three coordinators and three volunteers, and node three is the leader. In the middle of a job with two hundred fifty-six units, we kill node three with kill minus nine.
+```bash
+make fail-leader
+```
 
-*Wait until "make fail-leader" starts.*
+**Say while it runs:**
 
-Node two stops getting heartbeats from the leader.
+> We have three coordinators and three volunteers, and node three is the leader. In the middle of a job with two hundred fifty-six units, we kill node three with kill minus nine. Node two stops getting heartbeats from the leader, and it starts an election with a new term number.
 
-*Wait for the lines "election started" and "became leader".*
+**Say at the end** (`PASS`):
 
-Node two starts an election with a new term number. It loads the newest copy of the task table, and it becomes the leader about two and a half seconds after the crash. Every confirmed change was already on a backup, so no accepted work is lost. The volunteers register with the new leader, and the job finishes.
+> Node two loaded the newest copy of the task table, and it became the leader about two and a half seconds after the crash. Every confirmed change was already on a backup, so no accepted work was lost. The volunteers registered with the new leader, and the job finished.
 
 ### Clip 6: The same system on AWS EC2
 
-*Before the recording: run `make deploy-up` and put the `sc_coordinators` output in the laptop `.env` (see [deploy/terraform/README.md](../../deploy/terraform/README.md)). Open one terminal with an SSH session to node 2 (`journalctl -u sparecycles -f`) and one terminal for the client. After the recording, run `make deploy-down`.*
+**Before the recording** (not recorded): create the cluster, and put the `sc_coordinators` line from the output into `.env`. Details are in [deploy/terraform/README.md](../../deploy/terraform/README.md).
 
-*Start the recording.*
+```bash
+make deploy-up
+```
 
-The same code also runs in the cloud. One Terraform command creates three coordinators in three AWS availability zones, three volunteers and Prometheus.
+Open a second Terminal window, and run the node 2 command from the `ssh_commands` output. In that window, run `journalctl -u sparecycles -f` to show the node 2 log. Put the two windows side by side, and record both.
 
-*Run `make run-client`.*
+**Say first:**
 
-This laptop submits a job to the cluster on AWS. Volunteers in three zones compute it, and the job finishes in about two seconds.
+> The same code also runs in the cloud. One Terraform command created three coordinators in three AWS availability zones, three volunteers and Prometheus.
 
-*Start a large job, then run the `kill_leader_command` output.*
+**Paste** (in the first window):
 
-Now we stop the leader, node three, during a large job.
+```bash
+make run-client
+```
 
-*Wait for "became leader" in the node 2 window.*
+**Say while it runs:**
 
-Node two takes over in about two and a half seconds, this time over a real network, and the job finishes. When we are done, one command removes the whole cluster.
+> This laptop submits a job to the cluster on AWS. Volunteers in three zones compute it.
+
+**Paste** (in the first window): the `kill_leader_command` from the `make deploy-up` output. It stops node 3. Then paste `make run-client` again.
+
+**Say while it runs:**
+
+> Now we stop the leader, node three.
+
+**Say at the end** (`became leader` in the node 2 window, and the job is done):
+
+> Node two took over in about two and a half seconds, this time over a real network, and the job finished.
+
+**After the recording:** remove the whole cluster.
+
+```bash
+make deploy-down
+```
