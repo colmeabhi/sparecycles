@@ -40,7 +40,7 @@ If something fails, record the clip again.
 
 **Say first:**
 
-> Hi, I am Kushagra. I built the base system, the gossip membership and the failure detection. Everything in this demo runs on one laptop, and every node is a separate process. First, a normal job.
+> Hi, I am Kushagra. I built the base system, the gossip membership and the failure detection. SpareCycles runs the same way on one machine, in Docker containers, or across machines on AWS EC2. Every coordinator and every volunteer is its own process, and they talk only over the network with gRPC. For the first five clips, we run all the nodes on this laptop, so you can see every failure clearly. At the end, we show the same system in the cloud. First, a normal job.
 
 **Paste:**
 
@@ -174,7 +174,7 @@ Open a second Terminal window, and run the node 2 command from the `ssh_commands
 
 **Say first:**
 
-> The same code also runs in the cloud. One Terraform command created three coordinators in three AWS availability zones, three volunteers and Prometheus.
+> Now the same system in the cloud. This is the same code as in the first five clips, with no changes, only different settings. One Terraform command created three coordinators in three AWS availability zones, three volunteers and Prometheus.
 
 **Paste** (in the first window):
 
