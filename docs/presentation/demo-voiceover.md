@@ -146,7 +146,7 @@ scripts/load.sh 4 8 4 full
 
 **Say at the end** (`PASS`):
 
-> So we're getting about seventy pieces per second, and each job takes around three seconds. On the next slide, we'll show how this changes as we add more volunteers and more users.
+> So we're getting about seventy pieces per second, and each job takes around three seconds. Right after the demo, in the evaluation, we'll show how this changes as we add more volunteers and more users.
 
 **After the recording:** remove the demo row from the results file:
 
