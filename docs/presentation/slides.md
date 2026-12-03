@@ -236,23 +236,24 @@ Every change to the task table reaches a backup before the leader applies it.
 > Replication is simple. The leader sends each change to both backups, and it applies the change only after one backup has it. So every confirmed change is on two of three machines, and any majority that elects a new leader includes one of them.
 > In our test, we killed the leader in the middle of a 256-unit job. Node 2 became leader 2.5 seconds later and continued from the replicated table. The volunteers registered again, and the job finished.
 
-## Slide 11: Live demo (Kushagra drives, 3:30)
+## Slide 11: Live demo (recorded clips, 7:00)
 
 **Title:** Live demo
 
 **Image:** [visuals/s11-demo.png](visuals/s11-demo.png)
 
-**On the slide** (shown before the terminal):
+**On the slide** (shown before the demo video):
 
-| Part | Shows | Narrator | Time |
-| ---: | --- | --- | ---: |
-| 1 | One job: split, run, merge | Kushagra | 0:30 |
-| 2 | A volunteer crashes | Kushagra | 0:50 |
-| 3 | A volunteer lies | Tejas | 0:40 |
-| 4 | The leader crashes | Abhishek | 0:50 |
-| 5 | More volunteers, more users | Kushagra | 0:40 |
+| Part | Shows | Narrator |
+| ---: | --- | --- |
+| 1 | One job: split, run, merge | Kushagra |
+| 2 | A volunteer crashes | Kushagra |
+| 3 | A volunteer lies | Tejas |
+| 4 | The leader crashes | Abhishek |
+| 5 | More volunteers, more users | Tejas |
+| 6 | The same system on AWS | Abhishek |
 
-**Speaker notes:** follow [demo-script.md](demo-script.md). It has the commands, the expected output and the words for each part. Show this slide for about 5 seconds, then switch to the terminal.
+**Speaker notes:** say the demo line from [slides-recording-script.md](slides-recording-script.md). Stay silent for about 3 seconds, then go to slide 12. The demo video goes into this pause.
 
 ## Slide 12: Evaluation (Kushagra, 1:00)
 
