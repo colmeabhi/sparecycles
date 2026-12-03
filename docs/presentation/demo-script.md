@@ -6,7 +6,7 @@ Every command runs from the repo root on one Mac. No Docker is needed.
 
 **Checked on 2026-11-25** on `main` after all algorithms merged: all 5 parts pass, and the outputs below come from those runs.
 
-**Timed on 2026-12-02** for a video with a voice added later: a runner typed and ran all 5 parts with pauses for the voice (3:15, all pass). The video itself is still to be recorded. The voice text and its cues are in [demo-voiceover.md](demo-voiceover.md).
+**Timed on 2026-12-02** for a recorded video: a runner types and runs each part with pauses for the voice (all pass). Each part is one clip, and its owner speaks while it is recorded. The voice text per person and the clip order are in [demo-voiceover.md](demo-voiceover.md).
 
 ## Before the recording
 
