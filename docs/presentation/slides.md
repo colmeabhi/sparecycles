@@ -81,7 +81,7 @@ State: ☐ not started · ◐ draft · ☑ final (after the run-through on 12-01
 
 ## Slide 4: Related work (all three, 1:30)
 
-**Title:** What we took from 5 papers
+**Title:** What we took from 6 papers
 
 **Image:** [visuals/s04-related-work.png](visuals/s04-related-work.png)
 

@@ -41,15 +41,12 @@ Read the text out loud. The lines in *italics* say when to go to the next slide.
 
 ### Slide 4: Related work
 
-
-> We built on five papers. BOINC runs most volunteer projects today. Volunteers pull work, every piece runs on several machines, and a result only counts when enough of them agree. We took all of that. But BOINC has one central server, and we removed that single point of failure.
-
-
+> We built on six papers, and two of them are about BOINC. BOINC runs most volunteer projects today. Volunteers pull work, every piece runs on several machines, and a result only counts when enough of them agree. We took all of that. But BOINC has one central server, and we removed that single point of failure.
+>
 > SWIM gives us failure detection that stays cheap as the group grows. Every node pings one random node at a time, and the news travels on those pings.
 >
 > VECA looks at the same problem from the other side. It tries to predict which volunteers will stay online. We assume failures will happen, and we detect them and recover instead.
-
-
+>
 > The Bully algorithm picks the highest live node as the leader. It's simple, but on its own it can end up with two leaders. So we added terms and a leader lease to prevent that.
 >
 > And VECTrust gives each volunteer a trust score. We learn that trust straight from the votes, because a result that loses a vote is clearly wrong.
@@ -64,7 +61,7 @@ Read the text out loud. The lines in *italics* say when to go to the next slide.
 
 > Here's how the system is built. There are three roles. A client sends in a job and gets the result. Three coordinators keep the task table, which tracks every piece, who's running it, and what came back. One coordinator is the leader, and the other two are backups with a copy of the table.
 >
-> Volunteers pull work from the leader. The leader never pushes, so a volunteer at home doesn't need any open port.
+> Volunteers pull work from the leader. The leader never pushes, so a volunteer at home doesn't need an open port to get work.
 >
 > All the nodes gossip together, and every coordinator exports metrics to Prometheus. If a client reaches a backup by mistake, the backup just says "not the leader", and the client tries the next one. So a failover is almost invisible.
 >
@@ -148,7 +145,7 @@ Read the text out loud. The lines in *italics* say when to go to the next slide.
 
 > So what does all this fault tolerance cost? These numbers are from one laptop, with every node as a separate process.
 >
-> First, gossip declared a killed volunteer dead in about three seconds. With leases alone, its work would wait three minutes.
+> First, with fast gossip settings, a killed volunteer was declared dead in about three seconds. With leases alone, its work would wait three minutes.
 >
 > Second, scaling. With one copy per piece, throughput grows from 72 to 112 pieces per second as we go from one to four volunteers.
 >
