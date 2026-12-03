@@ -24,7 +24,7 @@ The report and the presentation need this evidence. Build it together with the f
 
 ## 3. Final report (IEEE double column, 10 to 15 pages without images)
 
-The report is in `docs/report/` (about 13 pages of text and 21 pages with figures). All three read it on 2026-11-28, and it is final. Submit the PDF from `make report` on 12-04.
+The report is in `docs/report/` (about 13 pages of text and 21 pages with figures). All three read it on 2026-11-28, and it is final. Submitted on 2026-12-03.
 
 - [x] 1. Cover page: names, student IDs and email addresses. *(all 3 in `docs/report/main.tex`)*
 - [x] 2. Project goals and motivation.
@@ -63,10 +63,10 @@ Recorded on 2026-12-03: 14 slides and a 6-part demo, 15:25 in total.
 
 ## 5. Submission (one per team)
 
-- [ ] Final report.
-- [ ] Recorded presentation and demo. *([Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) ready; submit it.)*
-- [ ] Presentation slides. *([PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view) ready; submit it.)*
-- [ ] Code.
+- [x] Final report.
+- [x] Recorded presentation and demo. *([Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) submitted on 2026-12-03.)*
+- [x] Presentation slides. *([PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view) submitted on 2026-12-03.)*
+- [x] Code.
 - [x] Submission README: setup and compile steps, step-by-step run instructions, and the division of work for each student. *(`docs/submission.md`, final on 2026-12-03)*
 
 ## 6. Literature knowledge

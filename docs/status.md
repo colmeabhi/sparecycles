@@ -12,22 +12,11 @@ GitHub issues hold the task details. This file only summarizes and links.
 | Code and recorded presentation | 2026-12-03 | 0 |
 | Final report | 2026-12-04 | 1 |
 
-**State:** the base platform, gossip, security (now with session secrets, #35), scripts and the product page are done. All 4 of Tejas's issues are merged: lease expiry (#6, PR #31), majority voting (#7, PR #32), resource discovery (#8, PR #33) and the Monte Carlo workload (#9, PR #34). Bully election (#37), replication (#38) and the Terraform files (#39) are merged, and the first real AWS run passed (TC-17, 2026-11-28). The report in `docs/report/` is final: all three read it on 2026-11-28 (every section, all 9 diagrams and 5 screenshots, cover page complete). The presentation is recorded (15:25), and the video and the slides PDF are in Google Drive. Next: submit them today, and the report on 12-04.
+**State:** the base platform, gossip, security (now with session secrets, #35), scripts and the product page are done. All 4 of Tejas's issues are merged: lease expiry (#6, PR #31), majority voting (#7, PR #32), resource discovery (#8, PR #33) and the Monte Carlo workload (#9, PR #34). Bully election (#37), replication (#38) and the Terraform files (#39) are merged, and the first real AWS run passed (TC-17, 2026-11-28). The report in `docs/report/` is final: all three read it on 2026-11-28 (every section, all 9 diagrams and 5 screenshots, cover page complete). The presentation is recorded (15:25), and the video and the slides PDF are in Google Drive. Everything is submitted (2026-12-03).
 
 ## To do
 
-One submission for the whole team.
-
-**2026-12-03, by 11:59 PM**
-
-- [ ] Submit the recorded presentation: [video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view).
-- [ ] Submit the slides: [PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view).
-- [ ] Submit the code: https://github.com/colmeabhi/sparecycles.
-- [ ] Submit the README: [docs/submission.md](submission.md).
-
-**2026-12-04, by 11:59 PM**
-
-- [ ] Submit the final report. Kushagra has the final PDF (21 pages). `make report` builds the same one.
+Everything is submitted (2026-12-03): the presentation, the code with the README, and the final report.
 
 **For questions about the papers**
 
@@ -54,18 +43,18 @@ All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). The report review and th
 Issues #10, #11, #12 and #35 (session secrets) are done. Next:
 
 - The "after merge" steps for #31 to #34, #37 and #38 are done (PR #41): new load sweep, `loadgen` default, short lease in `fail-leader.sh`, TC-03 and TC-04 rerun on `main`, diagram I1 and slide 12.
-- Report: final (PR #42, read by all three on 2026-11-28). Every claim was checked against the code and the run records. Next: submit the PDF on 12-04.
-- Presentation: recorded and joined with the demo (2026-12-03). Next: submit the video, the slides PDF, the code link and the README link.
+- Report: final (PR #42, read by all three on 2026-11-28). Every claim was checked against the code and the run records. Submitted on 2026-12-03.
+- Presentation: recorded and joined with the demo (2026-12-03). Submitted.
 - Prometheus figure for report 9.3 is done (PR #45). Its Docker run found and fixed unbounded task-table memory.
 
 ### All three
 
 | Work | Due | Next step |
 | --- | --- | --- |
-| Final report (IEEE, 10 to 15 pages) | 12-04 | **Final.** All three read it on 2026-11-28. `docs/report/` (`make report`): about 13 pages of text, 21 with figures; all 3 IDs and emails on the cover page; no `\todo` marks; the AWS results (TC-17) in the abstract and sections I, IV-C, IX and X. The final PDF is built (2026-12-03). Next: submit it. |
+| Final report (IEEE, 10 to 15 pages) | 12-04 | **Final.** All three read it on 2026-11-28. `docs/report/` (`make report`): about 13 pages of text, 21 with figures; all 3 IDs and emails on the cover page; no `\todo` marks; the AWS results (TC-17) in the abstract and sections I, IV-C, IX and X. Submitted on 2026-12-03. |
 | UML diagrams (6 design, 3 implementation) | 12-04 | All 9 done (D1 to D6, I1 to I3), drawn from the code. |
-| Recorded presentation (about 15 min) and slides | 12-03 | **Ready.** [Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) (15:25) and [slides PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view), shared with SJSU accounts. Next: submit both. |
-| Submission README (setup and division of work) | 12-03 | **Final.** [docs/submission.md](submission.md) has the links and the division of work. Next: submit its link. |
+| Recorded presentation (about 15 min) and slides | 12-03 | **Ready.** [Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) (15:25) and [slides PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view), shared with SJSU accounts. Submitted on 2026-12-03. |
+| Submission README (setup and division of work) | 12-03 | **Final.** [docs/submission.md](submission.md) has the links and the division of work. Submitted on 2026-12-03. |
 
 ## Waiting on
 
