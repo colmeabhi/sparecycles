@@ -40,13 +40,13 @@ If something fails, record the clip again.
 
 **Say first:**
 
-> Hi, I am Kushagra. I built the base system, gossip and failure detection.
+> Hi, I'm Kushagra. I worked on the base system, and on gossip and failure detection.
 >
-> SpareCycles can run on one laptop, in Docker, or on AWS. Every node is a separate program. The nodes talk only over the network.
+> So, a quick note before we start. SpareCycles runs on a single laptop, in Docker, or spread across machines on AWS. Every node is its own program, and the nodes only talk over the network.
 >
-> In this demo, we run all the nodes on this laptop. This way, you can see each failure clearly. At the end, we show the same system on AWS.
+> For this demo, we're running everything on my laptop, because it makes the failures really easy to see. And at the end, we'll show you the same thing running on AWS.
 >
-> Let us start with a normal job.
+> Okay, let's start with a normal job.
 
 **Paste:**
 
@@ -62,13 +62,13 @@ open result.png
 
 **Say while it runs:**
 
-> We start one coordinator and two volunteers. The coordinator becomes the leader.
+> So here I'm starting one coordinator and two volunteers. The coordinator becomes the leader.
 >
-> Now a client sends a job. The job is a fractal image. The leader cuts it into sixteen pieces. Both volunteers compute every piece. The leader keeps a piece only if the two answers match.
+> Now a client sends in a job. In this case, it's a fractal image. The leader cuts it into sixteen pieces, and both volunteers work on every piece. The leader only keeps a piece when the two answers match.
 
 **Say at the end** (the image opens):
 
-> The job took about one second. Here is the final image.
+> And that's it. About one second, and here's our image.
 
 **After the recording:** close the image, and stop the 3 processes:
 
@@ -80,7 +80,7 @@ kill %1 %2 %3
 
 **Say first:**
 
-> Now we break things. First, a volunteer crashes.
+> Alright, now let's break something. What happens if a volunteer just dies?
 
 **Paste:**
 
@@ -90,13 +90,13 @@ make fail-volunteer
 
 **Say while it runs:**
 
-> This script starts a coordinator, two volunteers and a big job. Then it kills volunteer A suddenly. Volunteer A cannot say goodbye.
+> This script starts a coordinator, two volunteers, and a big job. Then, while the job is running, it kills volunteer A. No warning, no goodbye.
 >
-> The nodes check on each other all the time with gossip. Volunteer A stops answering. So the others mark it as suspect, and then as dead.
+> The nodes keep checking on each other with gossip. So when volunteer A stops answering, the others first mark it as suspect, and then as dead.
 
 **Say at the end** (`PASS`):
 
-> Volunteer A was marked dead in about three seconds. Its work went to volunteer B right away, and the job finished. Without gossip, that work would wait three minutes.
+> And there it is. Volunteer A was marked dead in about three seconds. Its work went straight to volunteer B, and the job still finished. Without gossip, that work would just sit there for three minutes.
 
 ---
 
@@ -106,7 +106,9 @@ make fail-volunteer
 
 **Say first:**
 
-> Hi, I am Tejas. I built the leases, the majority voting, the resource discovery and the Monte Carlo workload. Next, a volunteer that lies.
+> Hi, I'm Tejas. I worked on leases, majority voting, resource discovery, and our second workload, Monte Carlo.
+>
+> So, Kushagra showed a volunteer that crashes. But what if a volunteer doesn't crash, and just lies?
 
 **Paste:**
 
@@ -116,17 +118,19 @@ make fail-faulty
 
 **Say while it runs:**
 
-> First, three honest volunteers compute a reference image. Then a fourth volunteer joins, and it sends wrong results on purpose. Every unit runs on three volunteers, and at least two of them must agree.
+> First, three honest volunteers make a reference image. Then a fourth volunteer joins, and this one sends wrong answers on purpose.
+>
+> Here's the trick. Every piece goes to three volunteers, and at least two have to agree.
 
 **Say at the end** (`PASS`):
 
-> The faulty volunteer lost every vote, two to one. After its second wrong result, its trust fell to zero point two five, and the leader blocked it. The final image is exactly the same, byte for byte, as the honest reference.
+> So the liar loses every vote, two against one. After its second wrong answer, its trust drops to zero point two five, and the leader blocks it completely. And the final image matches the honest one exactly, byte for byte.
 
 ### Clip 5: More volunteers, more users
 
 **Say first:**
 
-> Now, let us look at load.
+> Okay, so far it's been one job at a time. Let's see what happens with real load.
 
 **Paste:**
 
@@ -136,11 +140,13 @@ scripts/load.sh 4 8 4 full
 
 **Say while it runs:**
 
-> Four users submit eight jobs at the same time to four volunteers. Every unit has three copies. That is five hundred twelve units, and the cluster votes on every one of them. The scheduler uses trust and speed, so the deciding copy of a unit goes to a volunteer with a good history.
+> Here we have four users sending eight jobs at the same time, to four volunteers. Every piece still gets three copies, so that's over five hundred pieces, and every single one gets voted on.
+>
+> The scheduler also looks at trust and speed. So the copy that decides a vote goes to a volunteer with a good track record.
 
 **Say at the end** (`PASS`):
 
-> The cluster accepted about seventy units per second, and one job took about three seconds. The next slide shows how this changes with more volunteers and more users.
+> So we're getting about seventy pieces per second, and each job takes around three seconds. On the next slide, we'll show how this changes as we add more volunteers and more users.
 
 **After the recording:** remove the demo row from the results file:
 
@@ -156,7 +162,9 @@ git restore results/load.csv
 
 **Say first:**
 
-> Hi, I am Abhishek. I built the leader election, the task-table replication and the AWS deployment. Now the hardest case: the leader crashes.
+> Hi, I'm Abhishek. I worked on leader election, replication, and our AWS setup.
+>
+> Now for the hardest case. What if the leader itself crashes?
 
 **Paste:**
 
@@ -166,11 +174,13 @@ make fail-leader
 
 **Say while it runs:**
 
-> We have three coordinators and three volunteers, and node three is the leader. In the middle of a job with two hundred fifty-six units, we kill node three with kill minus nine. Node two stops getting heartbeats from the leader, and it starts an election with a new term number.
+> So now we have three coordinators and three volunteers, and node three is the leader. In the middle of a big job, we kill node three.
+>
+> Node two notices the leader has gone quiet, so it starts an election.
 
 **Say at the end** (`PASS`):
 
-> Node two loaded the newest copy of the task table, and it became the leader about two and a half seconds after the crash. Every confirmed change was already on a backup, so no accepted work was lost. The volunteers registered with the new leader, and the job finished.
+> And node two takes over, about two and a half seconds after the crash. It already had a copy of every confirmed change, so nothing was lost. The volunteers just connect to the new leader, and the job finishes.
 
 ### Clip 6: The same system on AWS EC2
 
@@ -184,7 +194,9 @@ Open a second Terminal window, and run the node 2 command from the `ssh_commands
 
 **Say first:**
 
-> Now the same system in the cloud. This is the same code as in the first five clips, with no changes, only different settings. One Terraform command created three coordinators in three AWS availability zones, three volunteers and Prometheus.
+> So everything so far was on one laptop. Now let's look at the same system in the cloud. It's the exact same code, just with different settings.
+>
+> With one Terraform command, we created three coordinators in three different AWS zones, three volunteers, and Prometheus for monitoring.
 
 **Paste** (in the first window):
 
@@ -194,17 +206,17 @@ make run-client
 
 **Say while it runs:**
 
-> This laptop submits a job to the cluster on AWS. Volunteers in three zones compute it.
+> I'm sending a job from my laptop to the cluster on AWS, and the volunteers in three zones work on it.
 
 **Paste** (in the first window): the `kill_leader_command` from the `make deploy-up` output. It stops node 3. Then paste `make run-client` again.
 
 **Say while it runs:**
 
-> Now we stop the leader, node three.
+> Now, let's stop the leader again. This time it's a real machine.
 
 **Say at the end** (`became leader` in the node 2 window, and the job is done):
 
-> Node two took over in about two and a half seconds, this time over a real network, and the job finished.
+> And node two takes over in about two and a half seconds, this time over a real network. The job finishes, just like on the laptop.
 
 **After the recording:** remove the whole cluster.
 
