@@ -207,7 +207,7 @@ cp .env.example .env
 
 ## 2. Division of work
 
-The team divided the work evenly. Each student owns 2 papers, 2 or 3 algorithms with their tests, metrics and failure scenario, and a share of the report and the presentation. All 3 students share the testing.
+The team divided the work evenly. Each student owns 2 papers, 2 or 3 algorithms with their tests, metrics and failure scenario, and an equal share of the report and the presentation. All 3 students share the testing.
 
 ### Summary
 
@@ -256,13 +256,13 @@ The full plan with page budgets is in [report/outline.md](report/outline.md). Th
 
 ### Presentation
 
-The presentation is one recorded video: 14 slides, with the demo after slide 11. Kushagra speaks on the slides. Each student speaks in their own parts of the demo.
+The presentation is one recorded video: 14 slides, with the demo after slide 11. Each student owns the slides on their topics and 2 parts of the demo.
 
-| Student | Slide topics they own | Speaks in the video |
+| Student | Slides | Demo parts |
 | --- | --- | --- |
-| Kushagra | 4 (SWIM, VECA), 9 Gossip and security, 12 Evaluation | All 14 slides; demo parts 1 (one job) and 2 (volunteer crash) |
-| Tejas | 1 Title, 2 Problem, 3 Goals, 4 (BOINC), 8 Leases, voting and resource discovery, 14 Summary | Demo parts 3 (faulty volunteer) and 5 (more volunteers and users) |
-| Abhishek | 4 (Bully, VECTrust), 5 Architecture, 6 Life of a job, 7 Design choices, 10 Election and replication, 13 Next steps | Demo parts 4 (leader crash) and 6 (AWS) |
+| Kushagra | 4 (SWIM, VECA), 9 Gossip and security, 12 Evaluation | 1 (one job), 2 (volunteer crash) |
+| Tejas | 1 Title, 2 Problem, 3 Goals, 4 (BOINC), 8 Leases, voting and resource discovery, 14 Summary | 3 (faulty volunteer), 5 (more volunteers and users) |
+| Abhishek | 4 (Bully, VECTrust), 5 Architecture, 6 Life of a job, 7 Design choices, 10 Election and replication, 13 Next steps | 4 (leader crash), 6 (AWS) |
 
 ### Shared work
 

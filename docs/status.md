@@ -44,7 +44,7 @@ Issues #10, #11, #12 and #35 (session secrets) are done. Next:
 | Final report (IEEE, 10 to 15 pages) | 12-04 | **Final.** All three read it on 2026-11-28. `docs/report/` (`make report`): about 13 pages of text, 22 with figures; all 3 IDs and emails on the cover page; no `\todo` marks; the AWS results (TC-17) in the abstract and sections I, IV-C, IX and X. Next: on 12-04, build the PDF with `make report` and submit it. |
 | UML diagrams (6 design, 3 implementation) | 12-04 | All 9 done (D1 to D6, I1 to I3), drawn from the code. |
 | Recorded presentation (about 15 min) and slides | 12-03 | **Ready.** [Video](https://drive.google.com/file/d/11c4PJ2PbBqQZQnilCT1i6sOowYSRTOFy/view) (15:25) and [slides PDF](https://drive.google.com/file/d/1gHDzHUUA_u6-ie1dKjsuc2ORElQHosfX/view), shared with SJSU accounts. Next: submit both. |
-| Submission README (setup and division of work) | 12-03 | **Final.** [docs/submission.md](submission.md) has the links and who spoke in which part. Next: submit its link. |
+| Submission README (setup and division of work) | 12-03 | **Final.** [docs/submission.md](submission.md) has the links and the division of work. Next: submit its link. |
 
 ## Waiting on
 
