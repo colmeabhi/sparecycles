@@ -184,13 +184,24 @@ make fail-leader
 
 ### Clip 6: The same system on AWS EC2
 
-**Before the recording** (not recorded): create the cluster, and put the `sc_coordinators` line from the output into `.env`. Details are in [deploy/terraform/README.md](../../deploy/terraform/README.md).
+**Before the recording** (not recorded):
 
-```bash
-make deploy-up
-```
+1. Start from a fresh cluster, so node 3 is the leader and every IP is current. Then put the `sc_coordinators` line from the output into `.env`. Details are in [deploy/terraform/README.md](../../deploy/terraform/README.md).
 
-Open a second Terminal window, and run the node 2 command from the `ssh_commands` output. In that window, run `journalctl -u sparecycles -f` to show the node 2 log. Put the two windows side by side, and record both.
+   ```bash
+   make deploy-down
+   ```
+
+   ```bash
+   make deploy-up
+   ```
+
+2. Open 3 Terminal windows with a large font, and put them side by side:
+   - **Window 1, node 2 log:** run the node 2 command from the `ssh_commands` output. Then, just before you record, run `journalctl -u sparecycles -f -n 0`. It shows only new lines.
+   - **Window 2, client:** the repo folder on the laptop.
+   - **Window 3, stop:** the repo folder. Copy only the `aws ec2 stop-instances ...` part of the `kill_leader_command` output. Do not press Enter yet.
+3. Do not show the AWS console or the browser. They show the account ID and the account name.
+4. Press Cmd+Shift+5, choose "Record Selected Portion", and draw it around the 3 windows only. Make it about 3 wide by 2 high, like the other clips.
 
 **Say first:**
 
@@ -198,7 +209,7 @@ Open a second Terminal window, and run the node 2 command from the `ssh_commands
 >
 > With one Terraform command, we created three coordinators in three different AWS zones, three volunteers, and Prometheus for monitoring.
 
-**Paste** (in the first window):
+**Paste** (window 2):
 
 ```bash
 make run-client
@@ -206,17 +217,27 @@ make run-client
 
 **Say while it runs:**
 
-> I'm sending a job from my laptop to the cluster on AWS, and the volunteers in three zones work on it.
+> I'm sending a job from my laptop to the cluster on AWS, and the volunteers in three zones work on it. That took about two seconds.
 
-**Paste** (in the first window): the `kill_leader_command` from the `make deploy-up` output. It stops node 3. Then paste `make run-client` again.
+**Paste** (window 2): a bigger job, with 256 pieces.
+
+```bash
+go run ./cmd/client -params '{"width":4096,"height":4096,"max_iter":5000}' -out big.png
+```
 
 **Say while it runs:**
 
-> Now, let's stop the leader again. This time it's a real machine.
+> Now a bigger job. And while it's running, let's stop the leader, node three. This time it's a real machine.
 
-**Say at the end** (`became leader` in the node 2 window, and the job is done):
+**Paste** (window 3), about 5 seconds after the big job starts: the `aws ec2 stop-instances ...` command. Press Enter.
 
-> And node two takes over in about two and a half seconds, this time over a real network. The job finishes, just like on the laptop.
+**Say while it runs** (watch window 1):
+
+> Node two notices that the leader is gone, and it starts an election.
+
+**Say at the end** (`became leader` in window 1, and the big job is done in window 2):
+
+> And node two takes over in about two and a half seconds, this time over a real network. The client finds the new leader by itself, and the job finishes, just like on the laptop.
 
 **After the recording:** remove the whole cluster.
 
