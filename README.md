@@ -9,7 +9,7 @@ Fault-tolerant volunteer computing: big jobs split into small units, run on volu
 [![CI](https://github.com/colmeabhi/sparecycles/actions/workflows/ci.yml/badge.svg)](https://github.com/colmeabhi/sparecycles/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
 
-**[Product page](https://colmeabhi.github.io/sparecycles/)** · [Setup guide](docs/setup.md) · [Project guide](AGENTS.md)
+**[Product page](https://colmeabhi.github.io/sparecycles/)** · [Setup guide](docs/setup.md) · [Project guide](CONTRIBUTING.md)
 
 </div>
 
@@ -29,7 +29,7 @@ You need Go 1.27 or later. No `.env` file is needed to start.
 | Document | Content |
 | --- | --- |
 | [Setup guide](docs/setup.md) | Install, settings, local and Docker runs |
-| [Project guide](AGENTS.md) | Rules, design decisions, code layout, definition of done |
+| [Project guide](CONTRIBUTING.md) | Rules, design decisions, code layout, definition of done |
 | [Status](docs/status.md) | What is left, who does it next, and what blocks it |
 | [Report outline](docs/report/outline.md) | Report sections, owners, page budget and UML plan |
 | [Presentation plan](docs/presentation/outline.md) · [Slide text](docs/presentation/slides.md) · [Demo script](docs/presentation/demo-script.md) | Slides, speakers, timing, speaker notes, and the live demo steps |

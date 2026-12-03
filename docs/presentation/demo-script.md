@@ -23,7 +23,7 @@ Do these the day before and again 10 minutes before you record.
 | 7. Remove the demo row | Part 5 appends a row to `results/load.csv`. After the recording, run `git restore results/load.csv`. |
 | 8. Silence the Mac | Turn on Do Not Disturb. Close chat apps. |
 
-## Part 1: One job (0:30) — Kushagra
+## Part 1: One job (0:30), Kushagra
 
 **Show:** 3 terminal tabs, already running before the part starts:
 
@@ -60,7 +60,7 @@ Open `result.png`. The coordinator and volunteer tabs show warnings that tasks a
 
 **Say:** "A client submits a fractal job. The leader cuts it into 16 units. Each unit goes to both volunteers, and the leader keeps it when the two results agree. Then it joins the results into this image. Now we break things." Stop the 3 processes with Ctrl+C.
 
-## Part 2: A volunteer crashes (0:50) — Kushagra
+## Part 2: A volunteer crashes (0:50), Kushagra
 
 **Run:**
 
@@ -83,7 +83,7 @@ In our runs, `silent_for` was between 2.3 and 2.9 seconds.
 
 **Say (while it runs):** "Two volunteers work on a 256-unit job. We kill one with kill -9, so it cannot say goodbye. SWIM gossip suspects it, and declares it dead in under 3 seconds. The leader releases its unit, the other volunteer takes it, and the job still finishes. Without gossip, that unit would wait 3 minutes for its lease."
 
-## Part 3: A volunteer lies (0:40) — Tejas narrates
+## Part 3: A volunteer lies (0:40), Tejas narrates
 
 **Run:**
 
@@ -106,7 +106,7 @@ The number of `wrong result` lines changes from run to run (3 to 8 in our runs).
 
 **Say:** "One of four volunteers sends wrong results on purpose. Every unit runs on three volunteers, and two must agree. The faulty one loses two to one. After its second wrong result, its trust falls to 0.25, and the leader blocks it. The final image is identical to the one honest volunteers make."
 
-## Part 4: The leader crashes (0:50) — Abhishek narrates
+## Part 4: The leader crashes (0:50), Abhishek narrates
 
 **Run:**
 
@@ -130,7 +130,7 @@ The first 3 lines are the normal start: node 3 wins term 2. The kill comes after
 
 **Say:** "Three coordinators; node 3 leads in term 2. We kill it in the middle of a job. Node 2 misses the heartbeats, starts an election in term 3, loads the newest task table, and becomes the leader about 2.5 seconds after the crash. The client follows the new leader on its own, and the volunteers register again with it. The job finishes."
 
-## Part 5: Scaling (0:40) — Kushagra
+## Part 5: Scaling (0:40), Tejas narrates
 
 **Run** one short load test live, with 4 volunteers and 4 clients:
 

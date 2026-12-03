@@ -1,6 +1,6 @@
 // Package metrics defines the Prometheus metrics of SpareCycles.
 //
-// Add a metric here for each main event of a feature (see the definition of done in AGENTS.md).
+// Add a metric here for each main event of a feature (see the definition of done in CONTRIBUTING.md).
 package metrics
 
 import (

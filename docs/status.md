@@ -1,9 +1,9 @@
 # Project status
 
-Read this file right after `AGENTS.md`. It says what is left, who does it next, and what blocks it.
+Read this file right after `CONTRIBUTING.md`. It says what is left, who does it next, and what blocks it.
 GitHub issues hold the task details. This file only summarizes and links.
 
-**Updated:** 2026-12-03 · **Update it in every PR** (see the definition of done in `AGENTS.md`).
+**Updated:** 2026-12-03 · **Update it in every PR** (see the definition of done in `CONTRIBUTING.md`).
 
 ## Now
 
@@ -24,7 +24,7 @@ All 4 issues are done (#6, #7, #8, #9; PRs #31 to #34). The report review and th
 
 | Issue | Due | Next step | Blocked by |
 | --- | --- | --- | --- |
-| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 merged and closed it. | — |
+| [#15 AWS with Terraform](https://github.com/colmeabhi/sparecycles/issues/15) | 11-29 | Done: the first real run passed on 2026-11-28 (TC-17, records in `results/aws-2026-11-28/`). #49 merged and closed it. | - |
 
 #13 and #14 are done (#37, #38), and the AWS run is done (TC-17). The report review and the demo recording are done.
 
@@ -67,7 +67,7 @@ Do these right after the named PR merges, in the same day:
 
 | Date | PR | What |
 | --- | --- | --- |
-| 2026-12-03 | — | Presentation recorded: 14 slides and a 6-part demo with AWS; video and slides PDF in Google Drive; slide 11 and the slide 4 title updated; submission README final |
+| 2026-12-03 | - | Presentation recorded: 14 slides and a 6-part demo with AWS; video and slides PDF in Google Drive; slide 11 and the slide 4 title updated; submission README final |
 | 2026-12-02 | [#52](https://github.com/colmeabhi/sparecycles/pull/52) | Demo timed for a video with a later voice (all 5 parts pass, 3:15); voiceover text with cues in `presentation/demo-voiceover.md`. The video is still to be recorded |
 | 2026-11-28 | [#51](https://github.com/colmeabhi/sparecycles/pull/51) | Report final: all three read it; outline, grading checklist and status updated; product page roadmap says the report is final |
 | 2026-11-28 | [#50](https://github.com/colmeabhi/sparecycles/pull/50) | After TC-17: report IX and slides 12 and 14 say 17 test cases; slide 13 lists longer AWS runs under load instead of the first AWS run. The Google Slides deck has the same changes (images and notes of slides 12 to 14) |
@@ -96,7 +96,7 @@ Do these right after the named PR merges, in the same day:
 | 2026-11-21 | [#26](https://github.com/colmeabhi/sparecycles/pull/26) | Load data measured again in the foreground; client sweep (TC-11); report 9.3 and test results updated |
 | 2026-11-21 | [#25](https://github.com/colmeabhi/sparecycles/pull/25) | Presentation plan (14 slides, speakers, timing) and demo script |
 | 2026-11-21 | [#24](https://github.com/colmeabhi/sparecycles/pull/24) | LaTeX report skeleton; Kushagra's sections and diagrams D3, D6, I1; `make report` |
-| 2026-11-21 | [#23](https://github.com/colmeabhi/sparecycles/pull/23) | Report outline with owners, page budget and UML plan; `AGENTS.md` state column fixed |
+| 2026-11-21 | [#23](https://github.com/colmeabhi/sparecycles/pull/23) | Report outline with owners, page budget and UML plan; `CONTRIBUTING.md` state column fixed |
 | 2026-11-21 | [#22](https://github.com/colmeabhi/sparecycles/pull/22) | This shared status file |
 | 2026-11-21 | [#21](https://github.com/colmeabhi/sparecycles/pull/21) | Load generator, failure scripts, load results, test results, observability docs (closes #12) |
 | 2026-11-20 | [#20](https://github.com/colmeabhi/sparecycles/pull/20) | Per-volunteer tokens and Ed25519 signed tasks (closes #11) |

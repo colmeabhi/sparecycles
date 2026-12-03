@@ -24,13 +24,13 @@ make run-coordinator
 
 | Part | Now | After |
 | --- | --- | --- |
-| Elector | `election.NewBully` (done, #13) | — |
-| Replicator | `replication.NewQuorum` (done, #14) | — |
-| Membership | `membership.NewSWIM` (done, #10) | — |
-| Leases | `lease.Timeout` with `SC_LEASE_DURATION` (done, #6) | — |
-| Verifier | `verify.Majority` with `SC_VOTE_QUORUM` (done, #7) | — |
-| Scheduler | `scheduler.NewMatcher` with the `SC_TRUST_*`, `SC_SLOW_SPEED` and `SC_MIN_MEMORY_MB` settings (done, #8) | — |
-| Auth, Signer | `security.TokenList` or `SharedToken`, and `Ed25519Signer` or `NoSign`, from the settings (done, #11) | — |
+| Elector | `election.NewBully` (done, #13) | - |
+| Replicator | `replication.NewQuorum` (done, #14) | - |
+| Membership | `membership.NewSWIM` (done, #10) | - |
+| Leases | `lease.Timeout` with `SC_LEASE_DURATION` (done, #6) | - |
+| Verifier | `verify.Majority` with `SC_VOTE_QUORUM` (done, #7) | - |
+| Scheduler | `scheduler.NewMatcher` with the `SC_TRUST_*`, `SC_SLOW_SPEED` and `SC_MIN_MEMORY_MB` settings (done, #8) | - |
+| Auth, Signer | `security.TokenList` or `SharedToken`, and `Ed25519Signer` or `NoSign`, from the settings (done, #11) | - |
 
 To replace a part, change only its line in `main.go`, and update this table.
 

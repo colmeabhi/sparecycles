@@ -117,9 +117,6 @@ A feature is done only when it has all of these:
 
 ## Rules
 
-- Do not mention AI or agents anywhere in the project. This includes commit messages, PR descriptions, code comments, documents and the README.
-- Do not add a `Co-Authored-By` line for an AI tool to commits.
-- Do not add a "Generated with" line to PRs.
 - Do not change `docs/proposal.md` or `docs/project-instructions.md`. They are the submitted and assigned texts.
 - Do not commit secrets, AWS keys or Terraform state.
 

@@ -17,12 +17,12 @@ One-command demos and load tests. They produce the evidence for the report and t
 
 | Script | Make target | Shows | Needs |
 | --- | --- | --- | --- |
-| `fail-volunteer.sh` | `make fail-volunteer` | `kill -9` a volunteer during a 256-unit job. Gossip marks it dead, its unit moves on, the job finishes. | — |
+| `fail-volunteer.sh` | `make fail-volunteer` | `kill -9` a volunteer during a 256-unit job. Gossip marks it dead, its unit moves on, the job finishes. | - |
 | `fail-faulty.sh` | `make fail-faulty` | 1 faulty volunteer (`SC_FAULTY_RATE=1.0`) among 3 honest ones. It is outvoted and blocked (the log shows `volunteer blocked`), and the image equals an honest reference. | #7 |
 | `fail-leader.sh` | `make fail-leader` | `kill -9` the leader of 3 coordinators during a job. Node 2 becomes leader and the job finishes. | #13, #14 |
-| `load.sh` | `make load` | One load test. Appends a row to `results/load.csv`. | — |
-| `load-sweep.sh` | `make load-sweep` | Load tests in baseline mode (1, 2 and 4 volunteers) and full mode (2, 3 and 4 volunteers). | — |
-| `lib.sh` | — | Shared helpers. Source it; do not run it. | — |
+| `load.sh` | `make load` | One load test. Appends a row to `results/load.csv`. | - |
+| `load-sweep.sh` | `make load-sweep` | Load tests in baseline mode (1, 2 and 4 volunteers) and full mode (2, 3 and 4 volunteers). | - |
+| `lib.sh` | - | Shared helpers. Source it; do not run it. | - |
 
 `make evidence` runs the 3 failure demos.
 

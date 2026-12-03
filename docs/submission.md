@@ -223,12 +223,12 @@ Each algorithm is a Go package behind an interface. The base version has a simpl
 
 | Part | Package or folder | Student | Issue | Pull request |
 | --- | --- | --- | --- | --- |
-| Base version: gRPC contract, task table, coordinator, volunteer, client, CI | `proto/`, `internal/tasktable/`, `internal/coordinator/`, `internal/volunteer/`, `cmd/` | Kushagra | — | [#5](https://github.com/colmeabhi/sparecycles/pull/5) |
+| Base version: gRPC contract, task table, coordinator, volunteer, client, CI | `proto/`, `internal/tasktable/`, `internal/coordinator/`, `internal/volunteer/`, `cmd/` | Kushagra | - | [#5](https://github.com/colmeabhi/sparecycles/pull/5) |
 | SWIM gossip and failure detection | `internal/membership/` | Kushagra | [#10](https://github.com/colmeabhi/sparecycles/issues/10) | [#19](https://github.com/colmeabhi/sparecycles/pull/19) |
 | Volunteer tokens and Ed25519 signed tasks | `internal/security/`, `cmd/keygen/` | Kushagra | [#11](https://github.com/colmeabhi/sparecycles/issues/11) | [#20](https://github.com/colmeabhi/sparecycles/pull/20) |
 | Session secrets: no requests under another volunteer's ID | `internal/security/`, `internal/coordinator/`, `internal/volunteer/`, `proto/` | Kushagra | [#35](https://github.com/colmeabhi/sparecycles/issues/35) | [#36](https://github.com/colmeabhi/sparecycles/pull/36) |
 | Failure scripts, load generator and baseline mode | `scripts/`, `cmd/loadgen/`, `results/` | Kushagra | [#12](https://github.com/colmeabhi/sparecycles/issues/12) | [#21](https://github.com/colmeabhi/sparecycles/pull/21), [#26](https://github.com/colmeabhi/sparecycles/pull/26), [#41](https://github.com/colmeabhi/sparecycles/pull/41) |
-| Task table memory fix (found under load in Docker) | `internal/tasktable/` | Kushagra | — | [#45](https://github.com/colmeabhi/sparecycles/pull/45) |
+| Task table memory fix (found under load in Docker) | `internal/tasktable/` | Kushagra | - | [#45](https://github.com/colmeabhi/sparecycles/pull/45) |
 | Lease expiry and reassignment | `internal/lease/` | Tejas | [#6](https://github.com/colmeabhi/sparecycles/issues/6) | [#31](https://github.com/colmeabhi/sparecycles/pull/31) |
 | Majority voting | `internal/verify/` | Tejas | [#7](https://github.com/colmeabhi/sparecycles/issues/7) | [#32](https://github.com/colmeabhi/sparecycles/pull/32) |
 | Resource discovery with trust scores | `internal/scheduler/` | Tejas (Abhishek reviews) | [#8](https://github.com/colmeabhi/sparecycles/issues/8) | [#33](https://github.com/colmeabhi/sparecycles/pull/33) |
@@ -236,7 +236,7 @@ Each algorithm is a Go package behind an interface. The base version has a simpl
 | Bully election with terms | `internal/election/`, `internal/peerconn/` | Abhishek | [#13](https://github.com/colmeabhi/sparecycles/issues/13) | [#37](https://github.com/colmeabhi/sparecycles/pull/37) |
 | Task-table replication and leader catch-up | `internal/replication/` | Abhishek | [#14](https://github.com/colmeabhi/sparecycles/issues/14) | [#38](https://github.com/colmeabhi/sparecycles/pull/38) |
 | AWS deployment with Terraform | `deploy/` | Abhishek | [#15](https://github.com/colmeabhi/sparecycles/issues/15) | [#39](https://github.com/colmeabhi/sparecycles/pull/39) (Terraform); first run on AWS: TC-17 |
-| Product page and documentation | `site/`, `docs/`, module READMEs | Kushagra | — | [#16](https://github.com/colmeabhi/sparecycles/pull/16), [#17](https://github.com/colmeabhi/sparecycles/pull/17) |
+| Product page and documentation | `site/`, `docs/`, module READMEs | Kushagra | - | [#16](https://github.com/colmeabhi/sparecycles/pull/16), [#17](https://github.com/colmeabhi/sparecycles/pull/17) |
 
 ### Report
 
@@ -249,7 +249,7 @@ The full plan with page budgets is in [report/outline.md](report/outline.md). Th
 | 5.1 Design goals | Security, failure handling, openness | Heterogeneity, quality of service, scalability | Concurrency, transparency |
 | 5.2, 6.1, 9 Algorithms | Gossip, tokens and signed tasks | Leases, voting, resource discovery | Election, replication |
 | 6.2 Properties | Fault tolerance, security | Performance, scalability | Consistency, concurrency |
-| 7 Implementation | 7.1 Architectural style, 7.3 Components and gRPC | — | 5.3 Architecture text |
+| 7 Implementation | 7.1 Architectural style, 7.3 Components and gRPC | - | 5.3 Architecture text |
 | 8 Scenarios | 8.2a Volunteer crash | 8.1 Success, 8.2b Faulty volunteer | 8.2c Leader crash |
 | 9–11 Results and conclusions | 9.2–9.3 Metrics and workloads | 10 Test cases | 9.1 Reflection, 11 Conclusions |
 | UML diagrams | D3 job sequence, D6 SWIM states, I1 class | D1 use case, D4 unit states, I3 object | D2 deployment, D5 leader crash, I2 component |

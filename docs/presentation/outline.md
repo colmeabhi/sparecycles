@@ -43,7 +43,7 @@ Times add up to 15 minutes. Each person speaks about 5 minutes.
 | 11 | Live demo | Kushagra (drives), each narrates their scenario | 3:30 | See [demo-script.md](demo-script.md) | Terminal and Prometheus |
 | 12 | Evaluation | Kushagra | 1:00 | Throughput with 1, 2, 4 volunteers; cost of 3 copies; detection time; test results. | Chart from `results/load.csv` |
 | 13 | Next steps | Abhishek | 0:30 | Adaptive replication, early cancel of copies, availability forecasting, confidential computing, real volunteers on AWS. | List |
-| 14 | Summary | Tejas | 0:20 | 3 key points: correct despite failures, 6 algorithms from scratch, measured cost. | — |
+| 14 | Summary | Tejas | 0:20 | 3 key points: correct despite failures, 6 algorithms from scratch, measured cost. | - |
 
 **Per speaker:** Tejas about 5:00, Kushagra about 5:00 (with the demo), Abhishek about 5:00.
 
